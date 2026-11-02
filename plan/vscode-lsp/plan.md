@@ -1,0 +1,1 @@
+Completed: known VS Code extension/storage discovery precedes private LSPs; setup skips reused servers while retaining runtimes and debuggers. Documented supported layouts and limitations. Focused Rust discovery/readiness and offline installer regression tests pass. No GUI or installed-app verification performed.

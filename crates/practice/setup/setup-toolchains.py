@@ -142,7 +142,7 @@ def install(root, language):
             run([sys.executable, "-m", "pip", "--isolated", "install", "--no-deps", "--no-index", str(path)])
         run([sys.executable, "-c", "import debugpy; print(debugpy.__version__)"])
     elif language in {"c", "cpp"}:
-        if system == "linux" and arch == "aarch64":
+        if system == "linux" and arch == "aarch64" and os.environ.get("LEET_REUSE_VSCODE_LSP") != "1":
             asset = {**catalog["clangd-arm64"], "root": "clangd/data", "executable": "bin/clangd"}
             archive_tool(root, "clangd", asset)
         compiler = archive_tool(root, "zig", packages["zig"])
@@ -178,10 +178,12 @@ def install(root, language):
         env = os.environ.copy()
         env.update(GOROOT=str(go), GOPATH=str(root / "go-work"), GOCACHE=str(root / "go-cache"),
                    GOBIN=str(root / "go-tools/bin"), CGO_ENABLED="0", GOTOOLCHAIN="local", GOENV="off", GOMAXPROCS="2", GOFLAGS="-p=2")
-        run([go / "bin" / ("go" + suffix), "install", "golang.org/x/tools/gopls@" + catalog["gopls"]], env, "Installing Go language server")
+        if os.environ.get("LEET_REUSE_VSCODE_LSP") != "1":
+            run([go / "bin" / ("go" + suffix), "install", "golang.org/x/tools/gopls@" + catalog["gopls"]], env, "Installing Go language server")
     elif language == "java":
         jdk = archive_tool(root, "jdk", packages["jdk"])
-        archive_tool(root, "jdtls", catalog["jdtls"])
+        if os.environ.get("LEET_REUSE_VSCODE_LSP") != "1":
+            archive_tool(root, "jdtls", catalog["jdtls"])
         archive_tool(root, "java-debug", catalog["java-debug"])
         home = jdk / "Contents/Home" if system == "macos" else jdk
         run([home / "bin" / ("java" + suffix), "-version"])

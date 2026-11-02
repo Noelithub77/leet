@@ -2,6 +2,7 @@
 import hashlib
 import importlib.util
 import io
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -22,6 +23,27 @@ class Response(io.BytesIO):
 
 
 class ToolInstallTests(unittest.TestCase):
+    def test_vscode_reuse_skips_server_downloads(self):
+        source = Path(__file__).resolve().parents[1] / "crates/practice/setup"
+        spec = importlib.util.spec_from_file_location("editor_installer", source / "setup-tools.py")
+        editor = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(editor)
+        with patch.dict(os.environ, {"LEET_REUSE_VSCODE_LSP": "1"}):
+            with patch.object(editor, "run", side_effect=AssertionError("unexpected install")):
+                for language in ["python", "cpp", "c"]:
+                    editor.install(Path("unused"), language)
+            with tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                (root / "toolchains.json").write_bytes((source / "toolchains.json").read_bytes())
+                def archive(root, name, asset):
+                    self.assertNotEqual(name, "jdtls")
+                    return root / name
+                def run(args, *rest):
+                    self.assertNotIn("install", args)
+                with patch.object(installer, "archive_tool", side_effect=archive), patch.object(installer, "run", side_effect=run):
+                    for language in ["go", "java"]:
+                        installer.install(root, language)
+
     def test_checksum_mismatch_preserves_previous_tool(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

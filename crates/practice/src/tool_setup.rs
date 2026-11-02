@@ -4,6 +4,9 @@ use anyhow::{Context, Result, bail};
 use serde::Deserialize;
 use crate::language::Language;
 
+#[path = "tool_setup/vscode.rs"]
+mod vscode;
+
 const MANIFEST: &str = include_str!("../setup/tools.json");
 const TOOLCHAINS: &str = include_str!("../setup/toolchains.json");
 
@@ -14,7 +17,7 @@ pub fn python(root: &Path) -> PathBuf { root.join(if cfg!(windows) { "python/pyt
 #[derive(Deserialize)]
 struct PythonServer { binary: PathBuf, script: PathBuf }
 pub(crate) fn server(language: Language) -> Option<(PathBuf, Vec<String>, String)> {
-    server_at(&directory(), language)
+    vscode::server(language).or_else(|| server_at(&directory(), language))
 }
 fn server_at(root: &Path, language: Language) -> Option<(PathBuf, Vec<String>, String)> {
     let root = root.canonicalize().ok()?;
@@ -32,20 +35,24 @@ fn server_at(root: &Path, language: Language) -> Option<(PathBuf, Vec<String>, S
         binary.is_file().then(|| (binary, vec![], "gopls".into()))
     } else if language == Language::Java {
         let binary = java_home(&root).join(format!("bin/java{}", std::env::consts::EXE_SUFFIX));
-        let plugins = root.join("jdtls/server/plugins");
-        let launcher = std::fs::read_dir(plugins).ok()?.filter_map(Result::ok).map(|entry| entry.path())
-            .find(|path| path.file_name().is_some_and(|name| name.to_string_lossy().starts_with("org.eclipse.equinox.launcher_")))?;
-        let config = match (std::env::consts::OS, std::env::consts::ARCH) {
-            ("macos", "aarch64") => "config_mac_arm", ("linux", "aarch64") => "config_linux_arm",
-            ("windows", _) => "config_win", ("macos", _) => "config_mac", _ => "config_linux",
-        };
-        let config = root.join("jdtls/server").join(config);
-        if !binary.is_file() || !config.is_dir() { return None; }
-        Some((binary, vec!["-Declipse.application=org.eclipse.jdt.ls.core.id1".into(), "-Dosgi.bundles.defaultStartLevel=4".into(),
-            "-Declipse.product=org.eclipse.jdt.ls.core.product".into(), "-Xmx512m".into(), "--add-modules=ALL-SYSTEM".into(),
-            "--add-opens".into(), "java.base/java.util=ALL-UNNAMED".into(), "--add-opens".into(), "java.base/java.lang=ALL-UNNAMED".into(),
-            "-jar".into(), launcher.to_string_lossy().into_owned(), "-configuration".into(), config.to_string_lossy().into_owned()], "jdtls".into()))
+        java_server(&root.join("jdtls/server"), binary)
     } else { None }
+}
+
+pub(super) fn java_server(server: &Path, binary: PathBuf) -> Option<(PathBuf, Vec<String>, String)> {
+    let plugins = server.join("plugins");
+    let launcher = std::fs::read_dir(plugins).ok()?.filter_map(Result::ok).map(|entry| entry.path())
+        .find(|path| path.file_name().is_some_and(|name| name.to_string_lossy().starts_with("org.eclipse.equinox.launcher_")))?;
+    let config = match (std::env::consts::OS, std::env::consts::ARCH) {
+        ("macos", "aarch64") => "config_mac_arm", ("linux", "aarch64") => "config_linux_arm",
+        ("windows", _) => "config_win", ("macos", _) => "config_mac", _ => "config_linux",
+    };
+    let config = server.join(config);
+    if !binary.is_file() || !config.is_dir() { return None; }
+    Some((binary, vec!["-Declipse.application=org.eclipse.jdt.ls.core.id1".into(), "-Dosgi.bundles.defaultStartLevel=4".into(),
+        "-Declipse.product=org.eclipse.jdt.ls.core.product".into(), "-Xmx512m".into(), "--add-modules=ALL-SYSTEM".into(),
+        "--add-opens".into(), "java.base/java.util=ALL-UNNAMED".into(), "--add-opens".into(), "java.base/java.lang=ALL-UNNAMED".into(),
+        "-jar".into(), launcher.to_string_lossy().into_owned(), "-configuration".into(), config.to_string_lossy().into_owned()], "jdtls".into()))
 }
 
 pub(crate) fn java_home(root: &Path) -> PathBuf {
@@ -63,12 +70,12 @@ fn ready_at(root: &Path, language: Language) -> bool {
     if !std::fs::read_to_string(root.join(format!("{}-ready.json", shared.id()))).is_ok_and(|manifest| manifest == TOOLCHAINS) { return false; }
     let suffix = std::env::consts::EXE_SUFFIX;
     let paths = match language {
-        Language::Python => vec![python(root), root.join("python-server.json")],
+        Language::Python => vec![python(root)],
         Language::Cpp | Language::C => vec![root.join(format!("zig/zig{suffix}")), root.join(format!("codelldb/adapter/codelldb{suffix}")), root.join("compiler-flags.json")],
-        Language::Go => vec![root.join(format!("go/bin/go{suffix}")), root.join(format!("delve/dlv{suffix}")), root.join(format!("go-tools/bin/gopls{suffix}"))],
+        Language::Go => vec![root.join(format!("go/bin/go{suffix}")), root.join(format!("delve/dlv{suffix}"))],
         Language::Java => vec![java_home(root).join(format!("bin/java{suffix}")), java_home(root).join(format!("bin/javac{suffix}")), root.join("java-debug/.leet-asset")],
     };
-    paths.iter().all(|path| path.is_file()) && server_at(root, language).is_some()
+    paths.iter().all(|path| path.is_file()) && (vscode::server(language).is_some() || server_at(root, language).is_some())
 }
 
 pub(crate) fn managed_command(program: &std::ffi::OsStr) -> Option<(PathBuf, Vec<String>)> {
@@ -162,6 +169,10 @@ pub fn install(language: Language, root: &Path, progress: impl Fn(String)) -> Re
         command.arg(script).arg(&root).arg(language.id());
         command
     };
+    if let Some((_, _, name)) = vscode::server(language) {
+        command.env("LEET_REUSE_VSCODE_LSP", "1");
+        progress(format!("Reusing VS Code {name} language server."));
+    } else { command.env_remove("LEET_REUSE_VSCODE_LSP"); }
     crate::background_process::hide_console(&mut command);
     let install_id = format!("{}-{}", std::process::id(), std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_nanos());
     command.env("LEET_TOOL_INSTALL_ID", &install_id);
@@ -206,7 +217,7 @@ pub fn install(language: Language, root: &Path, progress: impl Fn(String)) -> Re
     for line in rx { log_line(&mut log, &line); progress(line); }
     if !status.success() { bail!("Tool setup failed: {}", log.trim()); }
     let runtime = python(&root);
-    if !runtime.is_file() || server_at(&root, language).is_none() { bail!("Tool setup finished without its runtime or language server"); }
+    if !runtime.is_file() || (vscode::server(language).is_none() && server_at(&root, language).is_none()) { bail!("Tool setup finished without its runtime or language server"); }
     let shared = if language == Language::C { Language::Cpp } else { language };
     std::fs::write(root.join(format!("{}-ready.json", shared.id())), TOOLCHAINS)?;
     Ok(())

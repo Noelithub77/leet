@@ -445,3 +445,12 @@ leet snippets set --preview < snippet.json
 ```
 
 `set` reads a Snippet object with `name`, `prefixes`, `body`, `description`, `scope`, and `template`; mutations return JSON. `--directory /absolute/path` selects an isolated library for fixtures or staged reviews. No editor plugin code runs during imports.
+
+Leet reuses standalone language servers in VS Code Stable, Insiders, and local
+VS Code Server extension directories before its private copies. Discovery covers
+Pyright/BasedPyright (with Node on `PATH`), clangd's extension global storage,
+`golang.go`'s `bin/gopls`, and Red Hat Java's server with its bundled JRE or
+Leet's private JDK. `VSCODE_EXTENSIONS` can supply a custom extension directory.
+Pylance and Microsoft's C/C++ extension are not standalone servers supported by
+this integration. Missing extension files fall back to private setup; setup
+still installs runtimes, compilers, and debuggers needed to run solutions.

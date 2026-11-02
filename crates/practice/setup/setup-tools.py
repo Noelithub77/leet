@@ -19,6 +19,9 @@ def run(args):
 
 
 def install(root, language):
+    if os.environ.get("LEET_REUSE_VSCODE_LSP") == "1":
+        print("Reusing VS Code language server.", flush=True)
+        return
     metadata = json.loads((root / "tools.json").read_text())
     if language == "python":
         print("Installing basedpyright…", flush=True)

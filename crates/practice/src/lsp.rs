@@ -42,7 +42,7 @@ async fn deadline<T>(future: impl std::future::Future<Output = Result<T>>, secon
     let timer = async_io::Timer::after(Duration::from_secs(seconds)); futures::pin_mut!(timer);
     match select(future, timer).await { Either::Left((result, _)) => result, Either::Right(_) => bail!("Language server request timed out") }
 }
-fn executable(name: &str) -> Option<PathBuf> {
+pub(crate) fn executable(name: &str) -> Option<PathBuf> {
     std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default()).find_map(|dir| {
         let path = dir.join(name);
         if executable_file(&path) { return Some(path); }
