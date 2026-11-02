@@ -128,12 +128,16 @@ def archive_tool(root, name, asset):
 
 
 def install(root, language):
+    existing = json.loads(os.environ.get("LEET_EXISTING_TOOLS", "{}"))
     catalog = json.loads((root / "toolchains.json").read_text())
     arch = {"AMD64": "x86_64", "x86_64": "x86_64", "arm64": "aarch64", "aarch64": "aarch64"}[platform.machine()]
     system = {"Windows": "windows", "Darwin": "macos", "Linux": "linux"}[platform.system()]
     packages = catalog["platforms"][system + "-" + arch]
     suffix = ".exe" if os.name == "nt" else ""
     if language == "python":
+        if existing.get("debugpy"):
+            report("Using existing Python debugger")
+            return
         wheel = catalog["debugpy"]
         with tempfile.TemporaryDirectory(prefix=".debugpy-", dir=root) as temporary:
             path = Path(temporary) / Path(wheel["url"]).name
@@ -145,10 +149,14 @@ def install(root, language):
         if system == "linux" and arch == "aarch64" and os.environ.get("LEET_REUSE_VSCODE_LSP") != "1":
             asset = {**catalog["clangd-arm64"], "root": "clangd/data", "executable": "bin/clangd"}
             archive_tool(root, "clangd", asset)
-        compiler = archive_tool(root, "zig", packages["zig"])
-        adapter = archive_tool(root, "codelldb", packages["codelldb"])
+        compiler = None if existing.get("cpp") and existing.get("c") else archive_tool(root, "zig", packages["zig"])
+        if not existing.get("codelldb"):
+            adapter = archive_tool(root, "codelldb", packages["codelldb"])
+            run([adapter / "adapter" / ("codelldb" + suffix), "--help"])
+        if compiler is None:
+            report("Using existing C and C++ compilers")
+            return
         run([compiler / ("zig" + suffix), "version"])
-        run([adapter / "adapter" / ("codelldb" + suffix), "--help"])
         target = arch + "-" + {"linux": "linux-gnu", "macos": "macos", "windows": "windows-gnu"}[system]
         env = os.environ.copy()
         env["ZIG_GLOBAL_CACHE_DIR"] = str(root / "zig-cache")
@@ -171,20 +179,27 @@ def install(root, language):
                 run([compiler / ("zig" + suffix), mode, "-target", target, str(source), "-o", Path(temporary) / ("check" + suffix)], env, "Preparing " + mode + " compiler")
         (root / "compiler-flags.json").write_text(json.dumps(flags))
     elif language == "go":
-        go = archive_tool(root, "go", packages["go"])
-        delve = archive_tool(root, "delve", packages["delve"])
+        go = Path(existing["go"]).parent.parent if existing.get("go") else archive_tool(root, "go", packages["go"])
+        delve = None if existing.get("dlv") else archive_tool(root, "delve", packages["delve"])
         run([go / "bin" / ("go" + suffix), "version"])
-        run([delve / ("dlv" + suffix), "version"])
+        if delve is not None:
+            run([delve / ("dlv" + suffix), "version"])
         env = os.environ.copy()
-        env.update(GOROOT=str(go), GOPATH=str(root / "go-work"), GOCACHE=str(root / "go-cache"),
+        env.update(GOPATH=str(root / "go-work"), GOCACHE=str(root / "go-cache"),
                    GOBIN=str(root / "go-tools/bin"), CGO_ENABLED="0", GOTOOLCHAIN="local", GOENV="off", GOMAXPROCS="2", GOFLAGS="-p=2")
+        if not existing.get("go"):
+            env["GOROOT"] = str(go)
         if os.environ.get("LEET_REUSE_VSCODE_LSP") != "1":
             run([go / "bin" / ("go" + suffix), "install", "golang.org/x/tools/gopls@" + catalog["gopls"]], env, "Installing Go language server")
     elif language == "java":
-        jdk = archive_tool(root, "jdk", packages["jdk"])
+        jdk = None if existing.get("java") and existing.get("javac") else archive_tool(root, "jdk", packages["jdk"])
         if os.environ.get("LEET_REUSE_VSCODE_LSP") != "1":
             archive_tool(root, "jdtls", catalog["jdtls"])
-        archive_tool(root, "java-debug", catalog["java-debug"])
+        if not existing.get("java-debug"):
+            archive_tool(root, "java-debug", catalog["java-debug"])
+        if jdk is None:
+            report("Using existing JDK")
+            return
         home = jdk / "Contents/Home" if system == "macos" else jdk
         run([home / "bin" / ("java" + suffix), "-version"])
         run([home / "bin" / ("javac" + suffix), "-version"])

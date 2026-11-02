@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import subprocess
 import unittest
 from unittest.mock import patch
 import zipfile
@@ -43,6 +44,32 @@ class ToolInstallTests(unittest.TestCase):
                 with patch.object(installer, "archive_tool", side_effect=archive), patch.object(installer, "run", side_effect=run):
                     for language in ["go", "java"]:
                         installer.install(root, language)
+
+    def test_existing_system_components_do_not_download_private_replacements(self):
+        source = Path(__file__).resolve().parents[1] / "crates/practice/setup"
+        tools = {name: "/existing/bin/" + name for name in ["cpp", "c", "go", "java", "javac", "codelldb", "dlv", "java-debug", "debugpy"]}
+        import json
+        with tempfile.TemporaryDirectory() as temporary, patch.dict(os.environ, {
+            "LEET_EXISTING_TOOLS": json.dumps(tools), "LEET_REUSE_VSCODE_LSP": "1"
+        }):
+            root = Path(temporary)
+            (root / "toolchains.json").write_bytes((source / "toolchains.json").read_bytes())
+            with patch.object(installer, "archive_tool", side_effect=AssertionError("unexpected download")), patch.object(installer, "run"):
+                for language in ["python", "cpp", "c", "go", "java"]:
+                    installer.install(root, language)
+
+    @unittest.skipUnless(os.name == "posix", "Unix bootstrap regression")
+    def test_system_python_bootstraps_without_a_portable_runtime_download(self):
+        source = Path(__file__).resolve().parents[1] / "crates/practice/setup"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "setup-toolchains.py").write_text("import sys; assert sys.argv[2] == 'go'; print('system bootstrap')")
+            result = subprocess.run(["/bin/sh", str(source / "setup-tools.sh"), str(root), "go"],
+                env={**os.environ, "LEET_SETUP_PYTHON": sys.executable}, capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("system bootstrap", result.stdout)
+            self.assertNotIn("Downloading", result.stdout)
+            self.assertFalse((root / "python").exists())
 
     def test_checksum_mismatch_preserves_previous_tool(self):
         with tempfile.TemporaryDirectory() as temporary:

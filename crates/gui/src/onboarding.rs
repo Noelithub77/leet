@@ -221,12 +221,20 @@ impl Render for Setup {
                         .when(self.checking, |view| view.child(div().text_sm().text_color(theme.muted_foreground).child("Checking requirements…")))
                         .when_some(self.requirements.as_ref(), |view, setup| view.children(setup.requirements.iter().enumerate().map(|(index, requirement)| {
                             let url = requirement.setup_url;
-                            h_flex().gap_2().items_center()
+                            v_flex().gap_1().child(h_flex().gap_2().items_center()
                                 .child(Icon::new(if requirement.ready { IconName::Check } else { IconName::X }).small()
                                     .text_color(if requirement.ready { theme.success } else { theme.warning }))
                                 .child(div().id(("setup-requirement-detail", index)).flex_1().text_sm().child(requirement.label.clone()).tooltip({ let detail = requirement.detail.clone(); move |window, cx| gpui_kit::component::tooltip::Tooltip::new(detail.clone()).build(window, cx) }))
                                 .when(!requirement.ready && !practice::tool_setup::supported(self.language), |row| row.child(Button::new(("setup-requirement", index)).ghost().small().label("Set up")
-                                    .on_click(move |_, _, _| { let _ = open::that(url); })))
+                                    .on_click(move |_, _, _| { let _ = open::that(url); }))))
+                                .children(requirement.tools.iter().enumerate().map(|(tool_index, tool)| {
+                                    let path = tool.path().display().to_string();
+                                    h_flex().gap_2().pl_6().items_center()
+                                        .child(div().text_xs().text_color(theme.muted_foreground).child(tool.name().to_owned()))
+                                        .child(div().id(("setup-tool-source", index * 10 + tool_index)).test_support().aria_label(tool.source()).px_2().py_0p5().rounded_sm()
+                                            .bg(theme.muted).text_xs().text_color(theme.muted_foreground).child(tool.source())
+                                            .tooltip(move |window, cx| gpui_kit::component::tooltip::Tooltip::new(path.clone()).build(window, cx)))
+                                }))
                         })))
                         .when(self.requirements.as_ref().is_some_and(|setup| setup.requirements.iter().any(|tool| !tool.ready)), |view| view.child(div().text_xs().text_color(theme.muted_foreground).child(
                             if practice::tool_setup::supported(self.language) { "Tool setup continues in the background." } else { "You can install tools later and continue now." })))

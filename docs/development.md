@@ -419,7 +419,7 @@ Contest cache operations use `./ops contests:refresh --json`; add `--contest 1` 
 
 Ctrl+/ opens shortcut help. It reads the shared command configuration and live GPUI contextual bindings; Ctrl+K indexes those names and current keys. Contextual rows are informational because editor and form actions require their own focus context. Application shortcut rows open the existing shortcut editor.
 
-Onboarding and ordinary startup queue private tools for Python, C/C++, Go, and Java, with the preferred language first. One installation runs at a time in the background; Continue and navigation stay available. The status bar shows the active stage, actual transfer progress when reported, elapsed time, queued jobs, and Retry on failure. Python retains explicit custom interpreter paths. No system package manager, terminal window, or system PATH change is required. See [private toolchains](toolchains.md) for pinned packages, platform coverage, and verification.
+Onboarding and ordinary startup check existing tools and queue missing components for Python, C/C++, Go, and Java, with the preferred language first. One installation runs at a time in the background; Continue and navigation stay available. The status bar shows the active stage, actual transfer progress when reported, elapsed time, queued jobs, and Retry on failure. Python retains explicit custom interpreter paths. No system package manager, terminal window, or system PATH change is required. See [language tools](toolchains.md) for pinned packages, platform coverage, and verification.
 
 The app keeps one active language server. Changing languages stops the old server, clears parked editor adapters and diagnostics, and invalidates pending attachments. Returning to a different-language tab starts its server on demand; background problem loads do not start servers.
 
@@ -447,10 +447,10 @@ leet snippets set --preview < snippet.json
 `set` reads a Snippet object with `name`, `prefixes`, `body`, `description`, `scope`, and `template`; mutations return JSON. `--directory /absolute/path` selects an isolated library for fixtures or staged reviews. No editor plugin code runs during imports.
 
 Leet reuses standalone language servers in VS Code Stable, Insiders, and local
-VS Code Server extension directories before its private copies. Discovery covers
-Pyright/BasedPyright (with Node on `PATH`), clangd's extension global storage,
+VS Code Server extension directories after system language servers and before its private copies. Discovery covers
+Pyright/BasedPyright (with an installed Node runtime), clangd's extension global storage,
 `golang.go`'s `bin/gopls`, and Red Hat Java's server with its bundled JRE or
-Leet's private JDK. `VSCODE_EXTENSIONS` can supply a custom extension directory.
+a compatible system JDK or Leet's private JDK. `VSCODE_EXTENSIONS` can supply a custom extension directory.
 Pylance and Microsoft's C/C++ extension are not standalone servers supported by
 this integration. Missing extension files fall back to private setup; setup
 still installs runtimes, compilers, and debuggers needed to run solutions.

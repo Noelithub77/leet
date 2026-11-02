@@ -26,7 +26,7 @@ function Run-Quiet([string]$Program, [string[]]$Arguments) {
 $stage = Join-Path $Directory ('.download-' + [guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $stage | Out-Null
 try {
-    $python = Join-Path $Directory 'python\python.exe'
+    $python = if ($env:LEET_SETUP_PYTHON) { $env:LEET_SETUP_PYTHON } else { Join-Path $Directory 'python\python.exe' }
     if (!(Test-Path $python)) {
         Write-Output 'Downloading portable Python…'
         $archive = Join-Path $stage 'python.tar.gz'

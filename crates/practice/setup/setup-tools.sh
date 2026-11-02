@@ -9,7 +9,7 @@ mkdir "$tools_dir/.install-lock" 2>/dev/null || { echo "Tool installation is alr
 printf '%s' "${LEET_TOOL_INSTALL_ID:-manual}" > "$tools_dir/.install-lock/owner"
 stage=$(mktemp -d "$tools_dir/.download-XXXXXX")
 trap 'rm -rf "$stage" "$tools_dir/.install-lock"' EXIT HUP INT TERM
-python="$tools_dir/python/bin/python3"
+python=${LEET_SETUP_PYTHON:-"$tools_dir/python/bin/python3"}
 if [ ! -x "$python" ]; then
   echo "Downloading portable Python…"
   case "$(uname -s):$(uname -m)" in

@@ -8,6 +8,7 @@ pub struct Requirement {
     pub ready: bool,
     pub detail: String,
     pub required: bool,
+    pub tools: Vec<crate::tool_setup::provenance::Tool>,
     pub setup_url: &'static str,
 }
 #[derive(Clone, Debug)]
@@ -31,7 +32,7 @@ fn version(command: &str, argument: &str) -> Result<String, String> {
     let text = if output.stdout.is_empty() { output.stderr } else { output.stdout };
     Ok(String::from_utf8_lossy(&text).lines().next().unwrap_or_default().trim().to_owned())
 }
-fn java_major(version: &str) -> Option<u32> {
+pub(crate) fn java_major(version: &str) -> Option<u32> {
     let token = version.split_whitespace().find(|part| part.trim_matches('"').starts_with(|c: char| c.is_ascii_digit()))?.trim_matches('"');
     let mut parts = token.split(['.', '-', '+']);
     let major: u32 = parts.next()?.parse().ok()?;
@@ -56,24 +57,24 @@ pub fn check(language: Language, python: &str) -> Setup {
                 Err(format!("JDK 21+ required · {version}"))
             } else { Ok(version) }
         });
-        requirements.push(Requirement { label: label.into(), required: true, ready: result.is_ok(), detail: result.unwrap_or_else(|error| error), setup_url });
+        requirements.push(Requirement { label: label.into(), tools: crate::tool_setup::provenance::command(command).into_iter().collect(), required: true, ready: result.is_ok(), detail: result.unwrap_or_else(|error| error), setup_url });
     }
-    let (label, setup_url) = match language {
-        Language::Python => ("Python language server", "https://docs.basedpyright.com/latest/installation/command-line-and-language-server/"),
-        Language::Cpp | Language::C => ("clangd", "https://clangd.llvm.org/installation"),
-        Language::Go => ("gopls", "https://go.dev/gopls/"),
-        Language::Java => ("Eclipse JDT LS", "https://github.com/eclipse-jdtls/eclipse.jdt.ls#installation"),
+    let setup_url = match language {
+        Language::Python => "https://docs.basedpyright.com/latest/installation/command-line-and-language-server/",
+        Language::Cpp | Language::C => "https://clangd.llvm.org/installation",
+        Language::Go => "https://go.dev/gopls/",
+        Language::Java => "https://github.com/eclipse-jdtls/eclipse.jdt.ls#installation",
     };
     let server = lsp::command(language);
-    requirements.push(Requirement { label: label.into(), required: false, ready: server.is_ok(), detail: server.map(|(path, _, _)| path.display().to_string()).unwrap_or_else(|error| error.to_string()), setup_url });
+    requirements.push(Requirement { label: "Language server".into(), tools: crate::tool_setup::provenance::server(language), required: false, ready: server.is_ok(), detail: server.map(|(path, _, _)| path.display().to_string()).unwrap_or_else(|error| error.to_string()), setup_url });
     let debugger = crate::debugger::requirement(language, python);
-    requirements.push(Requirement { label: "Debugger".into(), required: false, ready: debugger.is_ok(), detail: debugger.err().unwrap_or_else(|| "Ready".into()), setup_url: "https://microsoft.github.io/debug-adapter-protocol/" });
+    requirements.push(Requirement { label: "Debugger".into(), tools: crate::tool_setup::provenance::debugger(language), required: false, ready: debugger.is_ok(), detail: debugger.err().unwrap_or_else(|| "Ready".into()), setup_url: "https://microsoft.github.io/debug-adapter-protocol/" });
     Setup { requirements }
 }
 #[cfg(test)] mod tests {
     use super::*;
     #[test] fn language_servers_do_not_gate_onboarding() {
-        let requirement = |required, ready| Requirement { label: "fixture".into(), required, ready, detail: String::new(), setup_url: "https://clangd.llvm.org/installation" };
+        let requirement = |required, ready| Requirement { label: "fixture".into(), tools: Vec::new(), required, ready, detail: String::new(), setup_url: "https://clangd.llvm.org/installation" };
         assert!(Setup { requirements: vec![requirement(true, true), requirement(false, false)] }.ready());
         assert!(!Setup { requirements: vec![requirement(true, false), requirement(false, true)] }.ready());
     }

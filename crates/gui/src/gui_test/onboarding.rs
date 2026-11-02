@@ -21,7 +21,7 @@ impl Render for Fixture {
 pub(crate) fn native(cx: &mut HeadlessAppContext, output: &Path, pixels: bool) -> Result<serde_json::Value> {
     let db = Arc::new(Db::open(&output.join("session/onboarding.sqlite"))?);
     let config = Config { onboarding_completed: true, workspace: output.join("session/solutions"), ..Config::default() };
-    for (name, compiler_ready, checking) in [("optional-server", true, false), ("missing-compiler", false, false), ("checking-tools", false, true)] {
+    for (name, compiler_ready, checking) in [("optional-server", true, false), ("tool-sources", true, false), ("missing-compiler", false, false), ("checking-tools", false, true)] {
         let (handle, fixture) = cx.update(|cx| gpui_kit::open_window(WindowOptions {
             window_bounds: Some(WindowBounds::Windowed(Bounds { origin: point(px(0.), px(0.)), size: size(px(1000.), px(900.)) })),
             show: false, focus: false, ..Default::default()
@@ -36,8 +36,8 @@ pub(crate) fn native(cx: &mut HeadlessAppContext, output: &Path, pixels: bool) -
                 snippet_found: Vec::new(), snippet_scanning: false, snippet_status: String::new(),
                 handle: cx.new(|cx| InputState::new(window, cx)), busy: false, error: None,
                 requirements: (!checking).then_some(practice::toolchain::Setup { requirements: vec![
-                    Requirement { label: "C++ compiler".into(), required: true, ready: compiler_ready, detail: "Fixture compiler".into(), setup_url: "https://gcc.gnu.org/install/" },
-                    Requirement { label: "clangd".into(), required: false, ready: false, detail: "Fixture missing server".into(), setup_url: "https://clangd.llvm.org/installation" },
+                    Requirement { tools: compiler_ready.then(|| practice::tool_setup::provenance::Tool::from_path("g++", "/fixtures/system/bin/g++".into())).into_iter().collect(), label: "C++ compiler".into(), required: true, ready: compiler_ready, detail: "Fixture compiler".into(), setup_url: "https://gcc.gnu.org/install/" },
+                    Requirement { tools: (name == "tool-sources").then(|| practice::tool_setup::provenance::Tool::from_path("clangd", "/fixtures/.vscode/extensions/clangd/bin/clangd".into())).into_iter().collect(), label: "Language server".into(), required: false, ready: name == "tool-sources", detail: "Fixture missing server".into(), setup_url: "https://clangd.llvm.org/installation" },
                 ] }), checking, check_epoch: 0, check_task: Task::ready(()),
             });
             cx.new(|cx| {
@@ -51,6 +51,18 @@ pub(crate) fn native(cx: &mut HeadlessAppContext, output: &Path, pixels: bool) -
         let handle = handle.into();
         cx.run_until_parked();
         cx.update_window(handle, |_, window, cx| window.render_frame(cx))?;
+        if name == "tool-sources" {
+            cx.update_window(handle, |_, window, _| -> Result<()> {
+                ensure!(window.find(("setup-tool-source", 10usize)).visible() && window.find(("setup-tool-source", 10usize)).label() == Some("VS Code"), "VS Code source is hidden");
+                Ok(())
+            })??;
+        }
+        if compiler_ready && !checking {
+            cx.update_window(handle, |_, window, _| -> Result<()> {
+                ensure!(window.find(("setup-tool-source", 0usize)).visible() && window.find(("setup-tool-source", 0usize)).label() == Some("System"), "Selected compiler source is hidden");
+                Ok(())
+            })??;
+        }
         if pixels { cx.capture_screenshot(handle)?.save(output.join(format!("onboarding-{name}.png")))?; }
         cx.update_window(handle, |_, window, cx| -> Result<()> {
             window.click("setup-continue", cx);

@@ -6,9 +6,7 @@ type Server = (PathBuf, Vec<String>, String);
 
 pub(super) fn server(language: Language) -> Option<Server> {
     let home = dirs::home_dir()?;
-    let mut extensions = vec![home.join(".vscode/extensions"), home.join(".vscode-insiders/extensions"),
-        home.join(".vscode-server/extensions"), home.join(".vscode-server-insiders/extensions")];
-    if let Some(path) = std::env::var_os("VSCODE_EXTENSIONS") { extensions.insert(0, path.into()); }
+    let extensions = extension_roots();
     let mut storage = Vec::new();
     if let Some(config) = dirs::config_dir() {
         for product in ["Code", "Code - Insiders"] { storage.push(config.join(product).join("User/globalStorage")); }
@@ -17,6 +15,15 @@ pub(super) fn server(language: Language) -> Option<Server> {
         storage.push(home.join(product).join("data/User/globalStorage"));
     }
     discover(language, &extensions, &storage)
+}
+
+fn extension_roots() -> Vec<PathBuf> {
+    let mut roots = Vec::new();
+    if let Some(path) = std::env::var_os("VSCODE_EXTENSIONS") { roots.push(path.into()); }
+    if let Some(home) = dirs::home_dir() {
+        roots.extend([".vscode", ".vscode-insiders", ".vscode-server", ".vscode-server-insiders"].map(|product| home.join(product).join("extensions")));
+    }
+    roots
 }
 
 fn children(root: &Path) -> Vec<PathBuf> {
@@ -56,7 +63,7 @@ fn discover(language: Language, extensions: &[PathBuf], storage: &[PathBuf]) -> 
             let Some(name) = extension.file_name().and_then(|name| name.to_str()) else { continue; };
             match language {
                 Language::Python if name.starts_with("detachhead.basedpyright-") || name.starts_with("ms-pyright.pyright-") => {
-                    let node = crate::lsp::executable("node");
+                    let node = super::system::find("node");
                     if let Some(node) = node {
                         for relative in ["dist/pyright-langserver.js", "dist/server.js", "server/server.bundle.js"] {
                             let script = extension.join(relative);
@@ -74,6 +81,7 @@ fn discover(language: Language, extensions: &[PathBuf], storage: &[PathBuf]) -> 
                     let runtime = children(&extension.join("jre")).into_iter().flat_map(|root| {
                         [root.join(format!("bin/java{suffix}")), root.join(format!("Contents/Home/bin/java{suffix}"))]
                     }).find(|path| binary(path)).or_else(|| {
+                        if let Some(path) = super::server_java() { return Some(path); }
                         let path = super::java_home(&super::directory()).join(format!("bin/java{suffix}"));
                         binary(&path).then_some(path)
                     });
@@ -139,4 +147,30 @@ mod tests {
         assert_eq!(discover(Language::Go, &[root.path().into()], &[]).unwrap().0, path);
         assert!(discover(Language::Java, &[root.path().into()], &[]).is_none());
     }
+}
+
+pub(super) fn tool(relative: &str, prefix: &str) -> Option<PathBuf> {
+    for root in extension_roots() {
+        for extension in children(&root) {
+            if extension.file_name().is_some_and(|name| name.to_string_lossy().starts_with(prefix)) {
+                let path = extension.join(relative);
+                if path.is_file() { return Some(path); }
+            }
+        }
+    }
+    None
+}
+
+pub(super) fn java_debug_bundle() -> Option<PathBuf> {
+    for root in extension_roots() {
+        for extension in children(&root) {
+            if !extension.file_name().is_some_and(|name| name.to_string_lossy().starts_with("vscjava.vscode-java-debug-")) { continue; }
+            if let Ok(entries) = std::fs::read_dir(extension.join("server")) {
+                if let Some(path) = entries.filter_map(Result::ok).map(|entry| entry.path()).find(|path| path.is_file() && path.file_name().is_some_and(|name| {
+                    let name = name.to_string_lossy(); name.starts_with("com.microsoft.java.debug.plugin-") && name.ends_with(".jar")
+                })) { return Some(path); }
+            }
+        }
+    }
+    None
 }

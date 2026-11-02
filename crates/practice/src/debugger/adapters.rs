@@ -74,9 +74,11 @@ pub(super) fn record(language: Language, python: &str, solution: &Path, meta: Op
     match language {
         Language::Cpp | Language::C => {
             adapter_port = port()?;
-            let mut command = crate::background_process::command(tool_setup::directory().join(format!("codelldb/adapter/codelldb{}", std::env::consts::EXE_SUFFIX)));
+            let mut command = crate::background_process::command(tool_setup::adapter("codelldb").context("CodeLLDB is missing")?);
             let library = if cfg!(windows) { "lldb/bin/liblldb.dll" } else if cfg!(target_os = "macos") { "lldb/lib/liblldb.dylib" } else { "lldb/lib/liblldb.so" };
-            command.arg("--liblldb").arg(tool_setup::directory().join("codelldb").join(library));
+            let adapter_root = Path::new(command.get_program()).parent().and_then(Path::parent).context("CodeLLDB directory")?;
+            let library = adapter_root.join(library);
+            if library.is_file() { command.arg("--liblldb").arg(library); }
             command.args(["--port", &adapter_port.to_string()]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
             processes.push(Process::start(&mut command)?);
             arguments["type"] = json!("lldb"); arguments["program"] = json!(binary);
@@ -91,7 +93,7 @@ pub(super) fn record(language: Language, python: &str, solution: &Path, meta: Op
         }
         Language::Go => {
             adapter_port = port()?;
-            let mut command = crate::background_process::command(tool_setup::directory().join(format!("delve/dlv{}", std::env::consts::EXE_SUFFIX)));
+            let mut command = crate::background_process::command(tool_setup::adapter("dlv").context("Delve is missing")?);
             command.args(["dap", &format!("--listen=127.0.0.1:{adapter_port}")]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
             processes.push(Process::start(&mut command)?);
             arguments["type"] = json!("go"); arguments["mode"] = json!("exec"); arguments["program"] = json!(binary);
@@ -119,7 +121,12 @@ pub(super) fn record(language: Language, python: &str, solution: &Path, meta: Op
         }
         Language::Python => {
             adapter_port = port()?;
-            let mut command = crate::background_process::command(tool_setup::python(&tool_setup::directory()));
+            let mut command = crate::background_process::command(tool_setup::debug_python().unwrap_or_else(|| tool_setup::python(&tool_setup::directory())));
+            if let Some(library) = tool_setup::debug_python_library() {
+                let mut paths = vec![library];
+                paths.extend(std::env::split_paths(&std::env::var_os("PYTHONPATH").unwrap_or_default()));
+                command.env("PYTHONPATH", std::env::join_paths(paths)?);
+            }
             command.args(["-m", "debugpy.adapter", "--host", "127.0.0.1", "--port", &adapter_port.to_string()])
                 .stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
             processes.push(Process::start(&mut command)?);
