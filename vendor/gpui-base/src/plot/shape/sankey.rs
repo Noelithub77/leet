@@ -52,7 +52,7 @@ pub struct SankeyNodeLayout {
     pub index: usize,
     /// The node's throughput in the layout's value space: max(sum of incoming,
     /// sum of outgoing). With a non-linear [`SankeyValueScale`] this is in
-    /// scaled units, not raw values — read raw values from the input links.
+    /// scaled units, not raw values – read raw values from the input links.
     pub value: f64,
     /// Topological distance from any source node (longest path).
     pub depth: usize,
@@ -898,7 +898,7 @@ fn compute_link_breadths(graph: &mut SankeyGraph) {
     }
 }
 
-/// Build the filled ribbon path for a link — the equivalent of d3-sankey's
+/// Build the filled ribbon path for a link – the equivalent of d3-sankey's
 /// `sankeyLinkHorizontal()`: a horizontal cubic bezier with control points at
 /// the horizontal midpoint, thickened to the per-end link widths (clamped to
 /// `min_width` so tiny flows stay visible).

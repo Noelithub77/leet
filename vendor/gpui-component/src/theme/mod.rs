@@ -254,9 +254,9 @@ impl Theme {
 
     /// Edits the global theme and keeps every copy of it in step.
     ///
-    /// The theme holds the same colors twice — [`Theme::colors`] as solid
+    /// The theme holds the same colors twice – [`Theme::colors`] as solid
     /// colors and [`Theme::tokens`] as renderable backgrounds that may carry a
-    /// gradient — and the Base layer keeps a projection of its own for the
+    /// gradient – and the Base layer keeps a projection of its own for the
     /// scrollbar and resize handles. Editing one of them through
     /// [`Theme::global_mut`] leaves the others where they were, so a sidebar
     /// can paint its text from the new colors and its background from the old
@@ -270,7 +270,7 @@ impl Theme {
     /// ```
     ///
     /// After the closure returns, a color edited on `colors` replaces its
-    /// token (dropping any gradient — the edit asked for that solid color), a
+    /// token (dropping any gradient – the edit asked for that solid color), a
     /// token edited on its own writes its solid color back to `colors`, an
     /// untouched field keeps the gradient a theme file gave it, the Base
     /// projection is rebuilt, and every window is refreshed.
@@ -283,7 +283,7 @@ impl Theme {
     /// as [`Theme::change`]; that load replaces the colors, so edit colors in
     /// a second `update` after switching mode rather than in the same closure.
     /// [`Theme::apply_config`] installs a theme file and switches to its mode
-    /// in one step, and the closure may go on editing after it — nothing is
+    /// in one step, and the closure may go on editing after it – nothing is
     /// loaded over its edits.
     pub fn update<R>(cx: &mut App, edit: impl FnOnce(&mut Theme) -> R) -> R {
         Self::edit(cx, false, edit)
@@ -380,9 +380,9 @@ impl Theme {
 
     /// Change the theme mode.
     ///
-    /// Loads the registered theme for `mode` — even when `mode` is already
+    /// Loads the registered theme for `mode` – even when `mode` is already
     /// current, so a caller that swapped [`Theme::light_theme`] or
-    /// [`Theme::dark_theme`] sees the new theme — through [`Theme::update`],
+    /// [`Theme::dark_theme`] sees the new theme – through [`Theme::update`],
     /// which keeps every copy of the theme in step and refreshes every
     /// window. `window` is accepted for compatibility; every window is
     /// refreshed either way, so it is not read.
@@ -458,8 +458,8 @@ impl Theme {
 
     /// Push the current theme down to the Base layer.
     ///
-    /// The Base layer holds its own copy of the theme — the semantic tokens
-    /// plus the scrollbar and resize-handle styles — because it paints those
+    /// The Base layer holds its own copy of the theme – the semantic tokens
+    /// plus the scrollbar and resize-handle styles – because it paints those
     /// without going through `gpui-component`. [`Theme::change`] refreshes that
     /// copy, but writing to the theme's public fields directly does not, so a
     /// scrollbar keeps painting with the radius and colors it was last given.
@@ -540,7 +540,7 @@ impl Theme {
         }
     }
 
-    /// The radius of a shape that reads as a circle or a pill — an avatar, a
+    /// The radius of a shape that reads as a circle or a pill – an avatar, a
     /// slider thumb, a badge dot, a pill tab.
     ///
     /// A theme whose [`Theme::radius`] is zero squares these off too, so one
@@ -964,7 +964,7 @@ mod update_tests {
 
     /// `apply_config` switches to the file's mode itself, so `edit` must not
     /// load that mode's theme a second time over what the closure went on to
-    /// set — the same closure has to land the same result from either mode.
+    /// set – the same closure has to land the same result from either mode.
     #[gpui::test]
     fn edits_after_applying_a_config_of_the_other_mode_survive(cx: &mut TestAppContext) {
         cx.update(|cx| {

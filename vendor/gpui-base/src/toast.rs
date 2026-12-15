@@ -26,7 +26,7 @@ pub struct ToastMotion {
     /// one thing and interpolates another. [`ToastManager`] treats it as a
     /// deadline: a toast is present once it has elapsed. The layout treats it
     /// as a spring response, which is the scale the reflow is felt at rather
-    /// than the moment it stops — a toast arriving still nudges the stack for
+    /// than the moment it stops – a toast arriving still nudges the stack for
     /// a little longer than this.
     pub duration: Duration,
     /// Duration before an ending toast is unmounted.
@@ -456,8 +456,8 @@ impl RenderOnce for ToastStack {
         // or an opacity that overshoots its target reads as a glitch. Geometry
         // settles in pixels, so its tolerance is coarser than the fade's.
         //
-        // A bottom-anchored item's position is composed from two of these — the
-        // stack height and the item's own offset — and the stack height only
+        // A bottom-anchored item's position is composed from two of these – the
+        // stack height and the item's own offset – and the stack height only
         // acquires its real target once the new toast has been measured in
         // prepaint, a frame after the offsets know theirs. Two springs sharing a
         // config stay proportional to each other only while they also share a
@@ -974,8 +974,8 @@ mod tests {
             window.draw(cx).clear(cx);
             window.draw(cx).clear(cx);
         });
-        // A bottom-anchored item's position is composed from two springs — the
-        // stack height and the item's own offset — and the stack height only
+        // A bottom-anchored item's position is composed from two springs – the
+        // stack height and the item's own offset – and the stack height only
         // acquires its real target once the toast has been measured in prepaint.
         // Both the baseline and the final reading are taken settled, so neither
         // carries the fraction of a pixel that separates them mid-flight.

@@ -384,8 +384,8 @@ impl Button {
     ///
     /// A button's name comes from its [`label`](Self::label) by default, which
     /// is right for the ordinary case and wrong for two: an icon-only button has
-    /// no label to read, and a button whose content is a row of cells — a table
-    /// row that is also a control — would be read out cell by cell with no
+    /// no label to read, and a button whose content is a row of cells – a table
+    /// row that is also a control – would be read out cell by cell with no
     /// statement of what pressing it does. Setting this replaces the announced
     /// name without adding anything to the screen.
     pub fn accessibility_label(mut self, label: impl Into<SharedString>) -> Self {
@@ -1369,7 +1369,7 @@ mod tests {
     use crate::IconName;
     use gpui::{linear_color_stop, linear_gradient, px};
 
-    /// A button's announced name is its label, unless it was given one — which
+    /// A button's announced name is its label, unless it was given one – which
     /// is the case an icon-only button and a row-shaped button both need.
     #[test]
     fn an_explicit_accessibility_label_replaces_the_visible_one() {

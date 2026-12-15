@@ -287,8 +287,8 @@ type ItemRenderer = Rc<dyn Fn(NavPage, &mut Window, &mut App) -> AnyElement>;
 ///
 /// The container is positioned so that the two views of a transition can
 /// overlap; each mounted view is handed to the `item` renderer as a
-/// [`NavPage`] that already fills the container. Everything else — size,
-/// clipping, background, and how a transition moves — is the application's.
+/// [`NavPage`] that already fills the container. Everything else – size,
+/// clipping, background, and how a transition moves – is the application's.
 ///
 /// Without a `transition` the stack switches views immediately, as it also
 /// does under reduced motion.

@@ -1391,7 +1391,7 @@ mod tests {
 
         // Remove the input from the tree while it holds focus and move focus
         // elsewhere in the same update (e.g. closing a sidebar containing the
-        // input) — the input never re-renders to unregister itself.
+        // input) – the input never re-renders to unregister itself.
         cx.update(|window, cx| {
             probe.update(cx, |probe, cx| {
                 probe.show_input = false;

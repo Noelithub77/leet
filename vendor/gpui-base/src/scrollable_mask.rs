@@ -71,7 +71,7 @@ pub(crate) fn horizontal_scroll_area(
 /// At the scroll edge the two axes differ, matching platform scrollers:
 /// a vertical mask hands the event over to the ancestor scroller (CSS
 /// `overscroll-behavior: auto` chaining), while a horizontal mask keeps
-/// consuming it — a bubbled horizontal delta would get mapped onto a
+/// consuming it – a bubbled horizontal delta would get mapped onto a
 /// vertical-only ancestor by gpui's own wheel listener (see #2468).
 pub struct ScrollableMask<H: ScrollbarHandle + Clone = ScrollHandle> {
     axis: Axis,
@@ -282,7 +282,7 @@ impl<H: ScrollbarHandle + Clone> Element for ScrollableMask<H> {
 
                     // NOTE: `set_offset` does not clamp (clamping happens in
                     // the div's prepaint), so any non-zero horizontal-dominant
-                    // delta passes this guard — even at the scroll edge the
+                    // delta passes this guard – even at the scroll edge the
                     // event is consumed rather than turned into a parent
                     // scroll.
                     if offset != scroll_handle.offset() {
@@ -551,7 +551,7 @@ mod tests {
         });
 
         // Swipe over the right side of the viewport. The mask must still
-        // cover it — it must not slide away with the scrolled content.
+        // cover it – it must not slide away with the scrolled content.
         cx.simulate_event(ScrollWheelEvent {
             position: point(px(90.), px(10.)),
             delta: ScrollDelta::Pixels(point(px(-40.), px(-10.))),

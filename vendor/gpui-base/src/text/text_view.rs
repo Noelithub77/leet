@@ -541,7 +541,7 @@ fn last_line_bottom_above(spans: &[LineSpan], y: Pixels) -> Option<(Pixels, Pixe
 ///
 /// Two things are never shown: half a line of glyphs, and anything with less
 /// than a line of itself to show. A line straddling `box_bottom` is left out
-/// whole, and so is the strip between it and the line before — the border and
+/// whole, and so is the strip between it and the line before – the border and
 /// padding a table row leads with reads as a rendering fault rather than as a
 /// row. Whatever has more than a line to show is cut on the edge and keeps the
 /// part that fits, so the box holds no blank space it could have filled.
@@ -568,7 +568,7 @@ fn line_safe_clip_bottom(
     }
 
     let Some((last_line_bottom, line_height)) = last_line_bottom_above(spans, clip) else {
-        // Leaving the straddling line out would leave nothing at all — a first
+        // Leaving the straddling line out would leave nothing at all – a first
         // line taller than the whole budget, a heading in a one-line box. It
         // keeps the part that fits instead, because an empty clamp reads as
         // broken where a cut one reads as more to come.
@@ -781,7 +781,7 @@ impl Element for TextView {
                 )
             };
             // The content keeps its natural height inside the capped box, so
-            // this sees everything the box cannot show — including a tall image
+            // this sees everything the box cannot show – including a tall image
             // that reports no lines of its own.
             let clipped = content_bottom > bounds.bottom() + px(1.);
             // Notify on change so observers (e.g. an "expand" button gated on
@@ -1539,7 +1539,7 @@ mod tests {
 
         // `Image` keys the asset system by a hash of its bytes, so rebuilding it
         // from the same body finds the entry the text view's `img` registered
-        // when it rendered — proof the body was decoded in place instead of
+        // when it rendered – proof the body was decoded in place instead of
         // being fetched over HTTP.
         let bytes = data_url::DataUrl::process(&format!("data:image/png;base64,{PNG_BASE64}"))
             .unwrap()
@@ -2032,8 +2032,8 @@ mod tests {
         // A box ending on a line boundary has nothing to pull the clip up for.
         assert_eq!(line_safe_clip_bottom(&spans, px(88.), below), None);
 
-        // A strip below the last line shorter than a line — the border and
-        // padding a block leads with — is not worth showing.
+        // A strip below the last line shorter than a line – the border and
+        // padding a block leads with – is not worth showing.
         assert_eq!(line_safe_clip_bottom(&spans, px(64.), below), Some(px(60.)));
 
         // One taller than a line is: whatever crosses the edge keeps the part
@@ -2096,7 +2096,7 @@ mod tests {
     /// A clamped view nested the way an application nests one: inside a card,
     /// inside a region that fills a window of a known height. The height an
     /// ancestor hands down must not reach the clamped content and hide the
-    /// overflow the clamp measures — with the content stretched to the capped
+    /// overflow the clamp measures – with the content stretched to the capped
     /// box, nothing looks clipped and lines get cut in half.
     struct ClampedPageRoot {
         text_view: Entity<TextViewState>,
@@ -2988,7 +2988,7 @@ mod tests {
     /// The selection band runs from visible text at the top down to a point
     /// far below the clip. Every glyph of the painted TextView is laid out even
     /// though the lower ones are clipped away, so the copied text must include
-    /// the clipped-out "charlie"/"delta" — not just what is on screen. This
+    /// the clipped-out "charlie"/"delta" – not just what is on screen. This
     /// guards against re-adding a `content_mask` gate in
     /// `Inline::layout_selections`.
     #[gpui::test]

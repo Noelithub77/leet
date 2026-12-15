@@ -74,8 +74,8 @@ impl Grid {
     ///
     /// Grid lines are axis-aligned, so each one (or each dash of one) is a
     /// 1px quad rather than a stroked path: a chart repaints its grid on
-    /// every frame while it scrolls, and tessellating each line — measuring
-    /// and sampling it first when dashed — was the largest cost of painting a
+    /// every frame while it scrolls, and tessellating each line – measuring
+    /// and sampling it first when dashed – was the largest cost of painting a
     /// chart card.
     pub fn paint(&self, bounds: &Bounds<Pixels>, window: &mut Window) {
         for (start, end) in self.points(bounds) {

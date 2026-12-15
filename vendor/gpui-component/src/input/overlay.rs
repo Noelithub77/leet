@@ -51,7 +51,7 @@ struct SearchSignature {
 /// Sync runs on every frame, so the check for "did this change" must not touch
 /// the content itself: the completion list can hold hundreds of items, each
 /// with its own documentation. The engine bumps a revision when it swaps the
-/// content, and the popovers are keyed by cheap identity instead — a revision,
+/// content, and the popovers are keyed by cheap identity instead – a revision,
 /// an `Rc` pointer, or a range.
 #[derive(PartialEq, Eq, Default)]
 struct OverlaySignature {
@@ -486,7 +486,7 @@ mod tests {
             );
 
             // The user drops the caret into the field. An untouched frame must
-            // leave it there — this is the echo guard, and a fix that reshows the
+            // leave it there – this is the echo guard, and a fix that reshows the
             // panel on every frame would fail here instead of silently annoying.
             search_input.update(cx, |input, cx| input.unselect(window, cx));
             host.sync(&state, window, cx);

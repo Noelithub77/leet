@@ -7,7 +7,7 @@ use super::layout::PanelId;
 ///
 /// This is the enforcement point for the `Panel::set_active` contract: called
 /// with the frame-end net state when a panel becomes, or stops being, the
-/// displayed tab of its group — exactly one notification per edge, delivered
+/// displayed tab of its group – exactly one notification per edge, delivered
 /// on the next tick after the change, never same-value repeats nor
 /// false-then-true flips within one frame. A panel removed from its group is
 /// NOT told `false`; `Panel::on_removed` is the deactivation signal instead. A
@@ -36,7 +36,7 @@ impl ActiveTracker {
     /// at the same time.
     ///
     /// `displayed`, when `Some`, is expected to name a member of `panels`.
-    /// This is not a hard invariant enforced here — a `displayed` id absent
+    /// This is not a hard invariant enforced here – a `displayed` id absent
     /// from `panels` is simply never matched by the `should_be_active` check
     /// below, so it degrades gracefully to "no panel in this group is
     /// displayed" rather than panicking. Callers should not rely on that
@@ -93,7 +93,7 @@ impl ActiveTracker {
     /// departing panel's state *before* pruning it (e.g. before removing the
     /// panel from the group that owns this tracker), so the value can be
     /// handed to [`Self::seed`] on the destination tracker when the panel
-    /// moves to another group — the source tracker's own next `reconcile`
+    /// moves to another group – the source tracker's own next `reconcile`
     /// prunes the entry on its own, so this type does not also need a
     /// remove-and-return accessor.
     pub(crate) fn last_notified(&self, panel: PanelId) -> Option<bool> {

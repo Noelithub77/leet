@@ -1,7 +1,7 @@
 # leet
 
 <p align="center">
-  <a href="https://leet.allpyq.in/"><img src="docs/assets/hero.svg" alt="Leeting @ 120Hz — animated 1337 to leet logo, in peach and mint on Vesper black" width="1000"></a>
+  <a href="https://leet.allpyq.in/"><img src="docs/assets/hero.svg" alt="Animated 1337 to leet logo in peach and mint on Vesper black at 120 Hz" width="1000"></a>
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@ Built to follow your display’s refresh rate; actual frame cadence depends on y
 
 ## Quick install
 
-**Linux & macOS** — copy into your terminal; the installer downloads and launches leet.
+On **Linux and macOS**, run this command in your terminal to download and launch leet.
 
 ```sh
 curl -fsSL https://leet.allpyq.in/install.sh | sh

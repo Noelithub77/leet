@@ -43,7 +43,7 @@ pub struct TextViewStyle {
     /// Style refinement applied to each table cell.
     ///
     /// With the scroll layout, set `white_space: nowrap` here to keep cells
-    /// on a single line — columns then never shrink and the table scrolls as
+    /// on a single line – columns then never shrink and the table scrolls as
     /// soon as the content is wider than the frame.
     pub table_cell: StyleRefinement,
     /// The highlight style for inline code.

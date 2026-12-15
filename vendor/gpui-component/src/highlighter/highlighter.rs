@@ -1184,7 +1184,7 @@ impl SyntaxHighlighter {
             // The tree can be stale while a background reparse is pending
             // (sync-parse timeout, or the large-text `edit_tree` path), so
             // node offsets may fall inside multi-byte characters of the
-            // current text. Snap to char boundaries — text shaping panics on
+            // current text. Snap to char boundaries – text shaping panics on
             // a mid-char style boundary.
             node_range = self.text.clip_offset(node_range.start, Bias::Left)
                 ..self.text.clip_offset(node_range.end, Bias::Right);

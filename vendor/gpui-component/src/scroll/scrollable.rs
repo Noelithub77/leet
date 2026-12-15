@@ -230,7 +230,7 @@ fn scroll_handle_for(id: &ElementId, window: &mut Window, cx: &mut App) -> Scrol
 /// A flex item only drops its content-based automatic minimum size when its own
 /// overflow is not [`Overflow::Visible`]; otherwise the item refuses to shrink
 /// around its content. The scrolled overflow lives on the inner scroll area, so
-/// the wrapper has to declare the scrolled axis clipped itself — without it a
+/// the wrapper has to declare the scrolled axis clipped itself – without it a
 /// scroll region used as a flex item pushes its siblings out of the container
 /// instead of scrolling, and every call site has to remember `min_h_0()` /
 /// `min_w_0()`.

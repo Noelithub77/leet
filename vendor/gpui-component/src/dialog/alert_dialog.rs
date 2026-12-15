@@ -185,7 +185,7 @@ impl AlertDialog {
     /// value. It overrides only the fields `button_props` sets, so the Cancel
     /// button [`Self::confirm`] asked for and callbacks set earlier survive,
     /// whatever the call order. For a single property, prefer the direct
-    /// builders — [`Self::ok_text`], [`Self::ok_variant`],
+    /// builders – [`Self::ok_text`], [`Self::ok_variant`],
     /// [`Self::cancel_text`], [`Self::cancel_variant`].
     ///
     /// # Examples

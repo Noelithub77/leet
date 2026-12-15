@@ -7,8 +7,8 @@
 //! [`InputBaseState::begin_edge_drag`].
 //!
 //! The touch selection remembers the range it made. As soon as the selection
-//! is something else — the caret moved, text was typed, another cursor was
-//! added — the handles and the menu are gone, without anyone having to hide
+//! is something else – the caret moved, text was typed, another cursor was
+//! added – the handles and the menu are gone, without anyone having to hide
 //! them. Only the touch gesture and the menu's own actions move the range and
 //! carry the touch selection along.
 

@@ -12,7 +12,7 @@
 //! });
 //! ```
 //!
-//! A [`DockArea`] built without [`DockSkin`] still docks, drags and persists —
+//! A [`DockArea`] built without [`DockSkin`] still docks, drags and persists –
 //! it simply draws no chrome at all.
 
 mod dock;
@@ -40,8 +40,8 @@ pub use gpui_base::dock::PanelView as BasePanelView;
 /// Two names are handled elsewhere and one is deliberately absent:
 /// base's `Panel` and `PanelView` arrive as [`BasePanel`] and [`BasePanelView`]
 /// because this module's `Panel`/`PanelView` are the presentation halves that
-/// extend them, and base's `Dock` — a plain state struct holding one dock's
-/// open, collapsible, size and resizing flags — is not re-exported at all,
+/// extend them, and base's `Dock` – a plain state struct holding one dock's
+/// open, collapsible, size and resizing flags – is not re-exported at all,
 /// because the name meant a panel container in every released version of this
 /// crate and handing it back with a different meaning is worse than dropping
 /// it. A skin reads a dock through [`DockContext`].
@@ -71,8 +71,8 @@ pub(crate) fn init(cx: &mut App) {
 /// What every part of the skin reads, and the dock area it belongs to.
 ///
 /// The renderer is the only skin-owned object in the picture, so the settings
-/// the old `DockArea` carried — the panel style, whether dock collapse
-/// affordances are offered at all — live here. It is shared by reference with
+/// the old `DockArea` carried – the panel style, whether dock collapse
+/// affordances are offered at all – live here. It is shared by reference with
 /// the per-container renderers, which are built once each and outlive any one
 /// frame.
 pub(crate) struct SkinShared {
@@ -206,8 +206,8 @@ mod tests {
     /// name base gained after it was written; two names were missing when
     /// this was added.
     ///
-    /// The parse is deliberately crude — it takes the braces of each
-    /// `pub use ...::{..}` and the tail of each single-name `pub use a::b;` —
+    /// The parse is deliberately crude – it takes the braces of each
+    /// `pub use ...::{..}` and the tail of each single-name `pub use a::b;` –
     /// so a reformat of either file could trip it. That failure says "look at
     /// the two lists", which is the right thing to do anyway.
     fn exported_names(source: &str, prefix: &str) -> Vec<String> {
@@ -221,7 +221,7 @@ mod tests {
             let item = item.trim();
             let list = match (item.find('{'), item.rfind('}')) {
                 (Some(open), Some(close)) if open < close => &item[open + 1..close],
-                // `pub use a::b;` — the name is the last path segment.
+                // `pub use a::b;` – the name is the last path segment.
                 _ => item.rsplit("::").next().unwrap_or(""),
             };
             names.extend(

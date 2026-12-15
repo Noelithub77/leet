@@ -109,7 +109,7 @@ pub trait Plot: IntoElement {
     ///
     /// Called during the element's prepaint phase, so implementations may use
     /// [`AnyElement::layout_as_root`] / [`AnyElement::prepaint_at`] to measure and
-    /// position children — neither is legal from [`Plot::paint`]. The returned
+    /// position children – neither is legal from [`Plot::paint`]. The returned
     /// elements are painted right after `paint`, below the tooltip overlay.
     ///
     /// Runs before [`Plot::tooltip_state`] and [`Plot::tooltip`], so anything
@@ -143,7 +143,7 @@ pub trait Plot: IntoElement {
 
     /// Whether a plot with an [`Plot::id`] tracks hover and shows its tooltip.
     ///
-    /// `false` keeps the id's state — appear motion and path caches — without
+    /// `false` keeps the id's state – appear motion and path caches – without
     /// the hitbox, hover tracking or overlay. The default is `true`, so a plot
     /// opts in to tooltips by returning an id.
     fn interactive(&self) -> bool {

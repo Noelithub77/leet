@@ -38,7 +38,7 @@ impl EditMenuItem {
 }
 
 /// The row of commands a touch selection offers: Cut, Copy, Paste, Select All
-/// — whichever apply. It floats above the selection, or below it when there
+/// – whichever apply. It floats above the selection, or below it when there
 /// is no room above, and stays out of the way of the handles' knobs.
 ///
 /// Every item is a [`Button`] sized for a finger, so the row keeps the button

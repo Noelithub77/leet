@@ -99,7 +99,7 @@ impl<M: InputModeKind> InputBaseState<M> {
     /// layer answers that by re-focusing the search field and selecting its
     /// contents, the same as pressing the shortcut a second time. Call it from
     /// an action or another user gesture, never from a render pass or an
-    /// observer that runs every frame — that would re-select the field under
+    /// observer that runs every frame – that would re-select the field under
     /// the user on every frame and make it impossible to type.
     pub fn open_search(&mut self, replace_mode: bool, cx: &mut Context<Self>) {
         if !self.searchable {

@@ -303,7 +303,7 @@ impl<T> SankeyChart<T> {
     /// A sankey shows one number per node, so the node's own name is what the
     /// row wants; without it the row reads as a swatch and a number with a gap
     /// between them. The alternative was to title the tooltip from
-    /// `node_label`, but that also draws the name beside the node — and a chart
+    /// `node_label`, but that also draws the name beside the node – and a chart
     /// drawing its text through `labels` sets neither.
     pub fn tooltip_name(mut self, name: impl Fn(&T) -> SharedString + 'static) -> Self {
         self.tooltip_name = Some(Rc::new(name));
@@ -313,7 +313,7 @@ impl<T> SankeyChart<T> {
     /// Set the text of the hover tooltip's row, the node's throughput.
     ///
     /// `value_label` supplies it when this is unset, and the raw number when
-    /// neither is set — which is what a chart drawing its text through `labels`
+    /// neither is set – which is what a chart drawing its text through `labels`
     /// gets, however carefully it formats the value it draws.
     pub fn tooltip_value(mut self, value: impl Fn(&T, f64) -> SharedString + 'static) -> Self {
         self.tooltip_value = Some(Rc::new(value));
@@ -348,7 +348,7 @@ impl<T> SankeyChart<T> {
     }
 
     /// Raw per-node throughput (max of raw incoming and outgoing sums), for
-    /// labels — the layout's `node.value` is in scaled units under a
+    /// labels – the layout's `node.value` is in scaled units under a
     /// non-linear value scale, so labels must not use it.
     fn raw_throughput(&self) -> Vec<f64> {
         let mut incoming = vec![0f64; self.nodes.len()];
@@ -893,7 +893,7 @@ mod tests {
         assert_eq!(raw, vec![30., 30., 20., 10.]);
 
         // Under Sqrt the layout's node value is scaled, but raw_throughput
-        // (used for labels) must stay in raw units — the two must differ.
+        // (used for labels) must stay in raw units – the two must differ.
         let sqrt = chart
             .value_scale(SankeyValueScale::Sqrt)
             .sankey()

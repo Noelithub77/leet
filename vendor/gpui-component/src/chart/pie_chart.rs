@@ -258,7 +258,7 @@ impl<T> PieChart<T> {
     /// that value's share of the total as a percentage. Set it wherever the raw
     /// number is not what a reader should see: a value that is already a ratio
     /// reads as `0.35 (35.0%)` by default, and a chart drawn from adjusted
-    /// values — a floor that keeps a hairline slice visible, say — would report
+    /// values – a floor that keeps a hairline slice visible, say – would report
     /// the adjustment as though it were the datum.
     pub fn tooltip_value(mut self, value: impl Fn(&T, f32, f32) -> SharedString + 'static) -> Self {
         self.tooltip_value = Some(Rc::new(value));

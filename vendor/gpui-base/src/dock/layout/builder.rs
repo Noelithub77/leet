@@ -14,8 +14,8 @@ use crate::dock::panel::{Panel, PanelView};
 /// an entity. Now a layout is data, and `DockArea` reconciles it into entities
 /// when it is installed.
 ///
-/// Misuse — a panel added to a split, a child container added to a tab group,
-/// an active index on anything but a tab group — trips a `debug_assert!` and
+/// Misuse – a panel added to a split, a child container added to a tab group,
+/// an active index on anything but a tab group – trips a `debug_assert!` and
 /// is otherwise ignored, matching how the old `DockItem::active_index` guarded
 /// itself. A type-state builder would reject the same mistakes at compile
 /// time, but it needs four marker types and leaks into every consumer
@@ -94,7 +94,7 @@ impl DockLayout {
     /// Add an already-wrapped panel handle to a tab group.
     ///
     /// The companion to [`Self::panel`], for a layer that hands base its own
-    /// concrete handle — see [`PanelView::as_any`] — rather than a bare
+    /// concrete handle – see [`PanelView::as_any`] – rather than a bare
     /// entity. `cx` is here because the id has to come from
     /// [`PanelView::panel_id`]: unlike [`Self::panel`], there is no entity in
     /// hand to take it from.

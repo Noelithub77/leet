@@ -3,8 +3,8 @@
 //!
 //! `gpui-base` owns panel *behavior*: [`gpui_base::dock::Panel`] and its
 //! object-safe mirror answer for the name, the id, closability, visibility,
-//! and the activation callbacks. Everything a tab bar actually draws — the
-//! title, the tab name, the toolbar, the ellipsis menu — is presentation and
+//! and the activation callbacks. Everything a tab bar actually draws – the
+//! title, the tab name, the toolbar, the ellipsis menu – is presentation and
 //! lives here.
 //!
 //! A sub-trait alone cannot join the two. Base hands a skin
@@ -121,7 +121,7 @@ pub trait Panel: gpui_base::dock::Panel {
     /// `None` withholds the whole affordance, not just the button: the
     /// [`ToggleZoom`](super::ToggleZoom) action refuses to zoom a panel that
     /// offers no control, so either answer alone is enough to mean "never
-    /// zoom". Zooming *out* is never refused — a panel that stops offering
+    /// zoom". Zooming *out* is never refused – a panel that stops offering
     /// the control while zoomed would otherwise strand the user with no way
     /// back.
     ///
@@ -206,8 +206,8 @@ impl<T: Panel> PanelView for Entity<T> {
 /// The panel handle `gpui-base` holds on this crate's behalf.
 ///
 /// Concrete on purpose. Base stores it as
-/// `Arc<dyn gpui_base::dock::PanelView>`, and every renderer hook — the tab
-/// bar most of all — gets it back with [`Self::of`], which is an `Any`
+/// `Arc<dyn gpui_base::dock::PanelView>`, and every renderer hook – the tab
+/// bar most of all – gets it back with [`Self::of`], which is an `Any`
 /// downcast to this one type. That is the only recovery Rust offers: the
 /// sub-trait object `Arc<dyn PanelView>` cannot be reconstructed from base's
 /// handle, but a concrete wrapper around it can be.
@@ -225,7 +225,7 @@ impl PanelHandle {
     }
 
     /// Recover the handle behind one of base's, or `None` when base is
-    /// holding a panel this crate did not wrap — a bare `Entity<P>` handed
+    /// holding a panel this crate did not wrap – a bare `Entity<P>` handed
     /// straight to [`gpui_base::dock::DockLayout::panel`], say. A skin must
     /// draw something for that case; base's own
     /// [`gpui_base::dock::PanelView::panel_name`] is the fallback with no
@@ -318,8 +318,8 @@ impl gpui_base::dock::PanelView for PanelHandle {
 /// [`register_panel`](gpui_base::dock::register_panel) builder returns.
 ///
 /// Base's own `DockLayout::panel` and `DockArea::add_panel` also accept a
-/// panel — a `gpui_component::dock::Panel` is a
-/// `gpui_base::dock::Panel` — but they store the bare entity, and a skin
+/// panel – a `gpui_component::dock::Panel` is a
+/// `gpui_base::dock::Panel` – but they store the bare entity, and a skin
 /// cannot recover presentation from one. Such a panel still docks, drags and
 /// persists; it just draws its `panel_name` where its title would be.
 pub fn panel_handle<P: Panel>(panel: Entity<P>) -> Arc<dyn gpui_base::dock::PanelView> {
@@ -451,8 +451,8 @@ mod tests {
     /// installed through base's `DockLayout`, comes back to the skin's tab bar
     /// as a handle it can read presentation off.
     ///
-    /// Nothing in `TabGroupContext` is typed to this crate — the renderer
-    /// holds `Arc<dyn gpui_base::dock::PanelView>` — so if the `Any` downcast
+    /// Nothing in `TabGroupContext` is typed to this crate – the renderer
+    /// holds `Arc<dyn gpui_base::dock::PanelView>` – so if the `Any` downcast
     /// stopped working the recorded name would be `None` and this fails.
     #[gpui::test]
     fn the_tab_bar_recovers_presentation_from_a_base_panel_handle(cx: &mut TestAppContext) {

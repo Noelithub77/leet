@@ -1,7 +1,7 @@
 //! The gpui-component appearance for a tab group.
 //!
-//! `gpui_base::dock::TabGroup` owns the behavior — membership, the displayed
-//! tab, drag hit-testing, the zoom flag — and draws none of it. Everything
+//! `gpui_base::dock::TabGroup` owns the behavior – membership, the displayed
+//! tab, drag hit-testing, the zoom flag – and draws none of it. Everything
 //! visible is here: the tab bar, the toolbar, the ellipsis menu, the dock
 //! collapse affordances, the drop placeholder, and the styled drag preview.
 
@@ -97,7 +97,7 @@ thread_local! {
     ///
     /// Keyed by panel rather than a bare `Once` so a second wrongly installed
     /// panel is still named, and a runtime set rather than a `debug_assert!`
-    /// so a release build says it too — the consequence is a shipped app whose
+    /// so a release build says it too – the consequence is a shipped app whose
     /// tabs are titleless, which is exactly when someone needs to be told.
     /// Thread-local because rendering happens on one thread, so no lock is
     /// needed.
@@ -107,8 +107,8 @@ thread_local! {
 /// Say once, per panel, that a panel reached the skin without its
 /// presentation handle. Silent otherwise, and visual-only: the panel docks,
 /// drags and persists, it just has no title. The shorter method is the wrong
-/// one — `DockLayout::panel` and `DockArea::add_panel` accept a
-/// `gpui_component::dock::Panel` and store the bare entity — so this says
+/// one – `DockLayout::panel` and `DockArea::add_panel` accept a
+/// `gpui_component::dock::Panel` and store the bare entity – so this says
 /// which panel and what to call instead.
 fn warn_unwrapped_once(panel: PanelId, name: &'static str) {
     if !WARNED_UNWRAPPED.with(|warned| warned.borrow_mut().insert(panel)) {
@@ -148,7 +148,7 @@ fn zoom_control(group: &TabGroupContext, cx: &App) -> Option<PanelControl> {
 /// The guard is the skin's. [`TabGroupContext::drag_panel`] answers for any
 /// tab in range whether or not the group may be rearranged, so a tab bar that
 /// forgets to ask [`TabGroupContext::is_draggable`] makes a group that has
-/// nowhere to go — a dock's last group, a locked dock — draggable anyway. The
+/// nowhere to go – a dock's last group, a locked dock – draggable anyway. The
 /// old dock asked the same question, spelled `state.draggable`.
 fn tab_drag(group: &TabGroupContext, ix: usize, cx: &App) -> Option<DragPanel> {
     group
@@ -157,7 +157,7 @@ fn tab_drag(group: &TabGroupContext, ix: usize, cx: &App) -> Option<DragPanel> {
         .flatten()
 }
 
-/// The left-most, top-most tab group in a container — where a left dock's
+/// The left-most, top-most tab group in a container – where a left dock's
 /// collapse affordance goes. Mirrors the old `StackPanel::left_top_tab_panel`.
 fn left_top_group(node: &PaneNode) -> Option<NodeId> {
     match node.kind() {
@@ -182,8 +182,8 @@ fn right_top_group(node: &PaneNode) -> Option<NodeId> {
 
 /// One tab group's appearance.
 ///
-/// Built per group — `DockAreaRenderer::tab_group_renderer` is called once per
-/// container — so the tab bar's scroll position belongs to the group whose
+/// Built per group – `DockAreaRenderer::tab_group_renderer` is called once per
+/// container – so the tab bar's scroll position belongs to the group whose
 /// tabs it scrolls.
 pub(crate) struct TabGroupSkin {
     shared: Rc<SkinShared>,
@@ -1169,7 +1169,7 @@ mod tests {
     /// split and the bottom dock, and the centre's split frame sits between
     /// them. This pins that the frame carries a size at all: strip
     /// `split_frame` of both `size_full` and `flex_1` and every panel here
-    /// measures zero. It does not pin *which* of the two does the work —
+    /// measures zero. It does not pin *which* of the two does the work –
     /// either alone passes.
     #[gpui::test]
     fn the_centre_and_the_bottom_dock_share_the_column(cx: &mut TestAppContext) {
@@ -1188,8 +1188,8 @@ mod tests {
             let centre_panel = MeasuredProbe::new(centre_probe, cx);
             let bottom_panel = MeasuredProbe::new(bottom_probe, cx);
             area.update(cx, |area, cx| {
-                // A split inside a split, so the *nested* `split_frame` — the
-                // one that sits inside a `resizable_panel` — is exercised too,
+                // A split inside a split, so the *nested* `split_frame` – the
+                // one that sits inside a `resizable_panel` – is exercised too,
                 // not only the centre's root.
                 area.set_center(
                     DockLayout::v_split().child(
@@ -1238,7 +1238,7 @@ mod tests {
     /// `render_node` pins every slot but one to a fixed size and lets the
     /// remaining one absorb whatever the container has spare. Picking that
     /// slot by tree position alone picks a hidden one whenever the trailing
-    /// container's panels are all hidden — nothing draws there, nothing
+    /// container's panels are all hidden – nothing draws there, nothing
     /// grows, and the split stops short of its frame, showing a band of the
     /// frame's own background under the last visible panel. Hiding a slot is
     /// an everyday event: a panel that is only meaningful for some symbols
@@ -1381,8 +1381,8 @@ mod tests {
     }
 
     /// Withholding the control withholds the whole affordance, keybinding
-    /// included. The two halves of the zoom question are asked in one place —
-    /// the skin's `frame` — so a doc claiming the action gets through anyway
+    /// included. The two halves of the zoom question are asked in one place –
+    /// the skin's `frame` – so a doc claiming the action gets through anyway
     /// would send a panel author looking for a second switch that does not
     /// exist.
     #[gpui::test]
@@ -1421,7 +1421,7 @@ mod tests {
     /// gpui's default display is Block, and block layout ignores a child's
     /// `flex_grow`. With a plain `div()` frame the content region's `flex_1`
     /// does nothing, `#tab-content` sizes to its content, and its only child
-    /// is the panel view positioned absolutely by `cached` — which
+    /// is the panel view positioned absolutely by `cached` – which
     /// contributes no content height. The whole chain resolves to zero and
     /// the dock draws a tab bar with nothing under it.
     ///

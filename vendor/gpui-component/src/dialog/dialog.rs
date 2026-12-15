@@ -40,8 +40,8 @@ fn merge_field<T>(slot: &mut Option<T>, value: Option<T>) {
 /// to its documented default when the dialog renders. Handing a value to
 /// [`Dialog::button_props`] or [`crate::dialog::AlertDialog::button_props`]
 /// therefore overrides only the fields that value sets: whatever the dialog
-/// already carries — the Cancel button `AlertDialog::confirm` asked for, a
-/// callback an earlier `on_ok` installed — survives.
+/// already carries – the Cancel button `AlertDialog::confirm` asked for, a
+/// callback an earlier `on_ok` installed – survives.
 #[derive(Clone, Default)]
 pub struct DialogButtonProps {
     pub(crate) ok_text: Option<SharedString>,

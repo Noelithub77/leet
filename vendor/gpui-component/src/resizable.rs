@@ -35,7 +35,7 @@ pub fn v_resizable(id: impl Into<ElementId>) -> ResizablePanelGroup {
 }
 
 /// This design system's divider appearance, for a handle that base does not
-/// already hand it — a dock edge, or a hand-rolled handle in an application.
+/// already hand it – a dock edge, or a hand-rolled handle in an application.
 pub fn resize_handle_appearance() -> ResizeHandleRenderer {
     Rc::new(|handle, window, cx| Some(render_resize_handle(handle, window, cx)))
 }

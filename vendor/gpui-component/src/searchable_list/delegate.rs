@@ -92,7 +92,7 @@ pub trait SearchableListDelegate: Sized + 'static {
     /// Override the row content for the item at `ix`.
     ///
     /// When `Some(_)` is returned, the adapter suppresses its default `SearchableListItemElement`
-    /// layout (including the automatic trailing check icon) — the returned element is rendered
+    /// layout (including the automatic trailing check icon) – the returned element is rendered
     /// as-is. Return `None` to fall back to the standard rendering.
     ///
     /// `checked` is `true` when the item is in the current selection (as determined by
@@ -112,7 +112,7 @@ pub trait SearchableListDelegate: Sized + 'static {
 
     /// Render the header element for the given section (full render access).
     ///
-    /// When `Some(_)` is returned, it is rendered directly — the adapter's default div wrapper
+    /// When `Some(_)` is returned, it is rendered directly – the adapter's default div wrapper
     /// (padding, muted colour) is bypassed. Return `None` to fall back to the deprecated
     /// `section()` wrapped in the standard div (no visual change for existing delegates).
     fn render_section_header(
@@ -154,12 +154,12 @@ pub trait SearchableListDelegate: Sized + 'static {
 
     /// Called before a user-triggered selection change is committed.
     ///
-    /// `selection` is the live selection vec — the delegate may freely mutate it: add items,
+    /// `selection` is the live selection vec – the delegate may freely mutate it: add items,
     /// remove items, reorder, or leave it unchanged to effectively veto the operation.
     ///
     /// `changes` is the slice of atomic changes the mode-strategy computed (e.g. Single
     /// replacement deselects all then selects one; Multi toggles the clicked item). The delegate
-    /// is not required to apply them — they are informational. The default implementation applies
+    /// is not required to apply them – they are informational. The default implementation applies
     /// every change in order.
     ///
     /// No `cx` is available: this hook runs synchronously during the item-click handler while

@@ -29,8 +29,8 @@ pub trait Panel: EventEmitter<PanelEvent> + Render + Focusable {
         true
     }
 
-    /// Whether the panel may be closed. A container can still refuse — the
-    /// last group of a dock does — so this is permission, not a guarantee.
+    /// Whether the panel may be closed. A container can still refuse – the
+    /// last group of a dock does – so this is permission, not a guarantee.
     fn closable(&self, cx: &App) -> bool {
         true
     }
@@ -43,7 +43,7 @@ pub trait Panel: EventEmitter<PanelEvent> + Render + Focusable {
 
     /// Called with the frame-end net state when this panel becomes, or stops
     /// being, the displayed tab of its group: exactly one notification per
-    /// edge, delivered on the next tick after the change — never same-value
+    /// edge, delivered on the next tick after the change – never same-value
     /// repeats nor false-then-true flips within one frame.
     ///
     /// A panel removed from its group is NOT told `false`; [`Panel::on_removed`]
@@ -73,7 +73,7 @@ pub trait Panel: EventEmitter<PanelEvent> + Render + Focusable {
     ) {
     }
 
-    /// Called when the panel leaves the dock for good — closed, or displaced
+    /// Called when the panel leaves the dock for good – closed, or displaced
     /// by a wholesale `set_center`, `set_dock`, `remove_dock` or `load`.
     ///
     /// This is also the deactivation signal: a panel that was displayed is not
@@ -113,7 +113,7 @@ pub trait PanelView: 'static + Send + Sync {
     ///
     /// A layer above base cannot recover its own richer panel trait object
     /// from this one: `Arc<dyn some_skin::PanelView>` coerces *to*
-    /// `Arc<dyn PanelView>`, and Rust has no coercion back — a sub-trait
+    /// `Arc<dyn PanelView>`, and Rust has no coercion back – a sub-trait
     /// object cannot be recovered from a super-trait object. The registry
     /// documents the same wall one layer in.
     ///

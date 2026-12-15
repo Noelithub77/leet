@@ -28,7 +28,7 @@ pub enum InsertTarget {
 ///
 /// Only whether anything changed, for now. An earlier revision also carried
 /// the created and removed nodes, the removed panels, and the activation
-/// edges — but nothing outside tests ever read them, and computing them meant
+/// edges – but nothing outside tests ever read them, and computing them meant
 /// cloning the whole tree on every edit to diff against. Fields are private, so
 /// any of them can come back the day something needs one.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -127,7 +127,7 @@ impl PaneTree {
     ///
     /// A layout is usually built with unconstrained slots, and `None` stays
     /// `None` in the tree no matter how the split is later measured or
-    /// dragged. That is fine until an edit has to divide space — dropping a
+    /// dragged. That is fine until an edit has to divide space – dropping a
     /// panel beside another one has to halve *something*, and it cannot halve
     /// an unknown. Adopting the measured sizes first turns the question into
     /// arithmetic on real pixels, and it matches what the person dragging
@@ -187,8 +187,8 @@ impl PaneTree {
 
 impl PaneTree {
     /// Returns whether the panel actually landed. A target this tree cannot
-    /// resolve — a stale node id, or one whose kind does not match the
-    /// target — is a no-op rather than an error, and reports `false`.
+    /// resolve – a stale node id, or one whose kind does not match the
+    /// target – is a no-op rather than an error, and reports `false`.
     fn apply_insert(&mut self, panel: PanelId, target: InsertTarget) -> bool {
         match target {
             InsertTarget::Tabs { node, ix, activate } => {
@@ -264,7 +264,7 @@ impl PaneTree {
                 // neighbour is left alone.
                 //
                 // An unconstrained neighbour halves to another `None`, which
-                // is right for the same reason — the two of them go on
+                // is right for the same reason – the two of them go on
                 // sharing whatever the fixed slots leave over, now between
                 // themselves.
                 let share = match size {

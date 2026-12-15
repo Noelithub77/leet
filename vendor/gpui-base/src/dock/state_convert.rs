@@ -550,9 +550,9 @@ mod tests {
         );
     }
 
-    /// Pins that a bare `TabPanel` root — the shape every dock in the
+    /// Pins that a bare `TabPanel` root – the shape every dock in the
     /// shipped `fixtures/layout.json` (`left_dock`, `right_dock`,
-    /// `bottom_dock`) actually stores — survives a round trip under
+    /// `bottom_dock`) actually stores – survives a round trip under
     /// `RootKind::Any` as a `Tabs` node, with its one panel intact.
     ///
     /// It does *not* pin that the forced-wrap arm in `from_state` is gated
@@ -562,9 +562,9 @@ mod tests {
     /// (or anything else) can observe the tree. So if the guard were deleted
     /// and the wrap fired unconditionally, `collapse_root` would strip the
     /// synthetic split right back off within the same `normalize()` call,
-    /// and this test would still pass — a correctly-guarded arm and a
+    /// and this test would still pass – a correctly-guarded arm and a
     /// missing guard produce byte-identical output here. The half of the
-    /// guard that *is* observable — the wrap firing and surviving — is
+    /// guard that *is* observable – the wrap firing and surviving – is
     /// pinned by `a_split_root_is_forced_even_when_the_state_is_a_tab_group`,
     /// where `RootKind::Split` makes `collapse_root` return early instead of
     /// undoing it.

@@ -45,8 +45,8 @@ use crate::{
 ///
 /// The exception is one site rendering several charts as siblings, where every
 /// copy shares this location and therefore one hover state and one path cache.
-/// A `GlobalElementId` is the whole id stack, so rows that carry their own id —
-/// which `List` and `uniform_list` give them — already separate the copies
+/// A `GlobalElementId` is the whole id stack, so rows that carry their own id –
+/// which `List` and `uniform_list` give them – already separate the copies
 /// underneath them; only id-less siblings collide, and those name an id with
 /// `id`. GPUI takes this same trade-off for [`gpui::Window::use_state`].
 #[track_caller]
@@ -678,7 +678,7 @@ mod tests {
         );
     }
 
-    /// One site reached twice is one id — the caveat `id` exists for.
+    /// One site reached twice is one id – the caveat `id` exists for.
     #[test]
     fn charts_built_at_one_site_share_an_id() {
         assert_eq!(Plot::id(&chart()), Plot::id(&chart()));

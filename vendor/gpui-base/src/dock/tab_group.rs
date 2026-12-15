@@ -25,8 +25,8 @@ use super::{
 ///
 /// Every variant here ends in an edit to the layout tree, and the tree belongs
 /// to the container that owns this group. Reporting the intent instead of
-/// reaching for the container keeps the whole detach-then-reinsert dance —
-/// and the reentrancy it used to provoke — out of the group entirely.
+/// reaching for the container keeps the whole detach-then-reinsert dance –
+/// and the reentrancy it used to provoke – out of the group entirely.
 #[non_exhaustive]
 pub enum TabGroupEvent {
     /// A panel was dropped on this group. `target` says where in the tree it
@@ -43,7 +43,7 @@ pub enum TabGroupEvent {
     /// The displayed tab changed, so the tree's stored `active_ix` is stale.
     ActiveChanged { ix: usize },
     /// This group asked to fill the whole dock. The container installs the
-    /// *group* as its zoomed view, chrome and all — the tab bar is where the
+    /// *group* as its zoomed view, chrome and all – the tab bar is where the
     /// control that zooms back out lives.
     ZoomIn,
     /// This group gave the dock back.
@@ -54,7 +54,7 @@ pub enum TabGroupEvent {
 ///
 /// Pushed as one value rather than one setter per fact. These are read
 /// together, and a container that updates one while leaving another stale
-/// describes a dock that cannot exist — a group beside siblings that still
+/// describes a dock that cannot exist – a group beside siblings that still
 /// reports itself alone. Choosing a constructor forces the container kind to be
 /// stated; anything a constructor does not grant stays off, so a container
 /// that forgets something gets a group that does less rather than more.
@@ -139,8 +139,8 @@ impl TabGroupConstraints {
 /// the focus handle, drag and drop hit state, and the zoom flag. Everything
 /// visible is produced by the [`TabGroupRenderer`] the host installs.
 ///
-/// The group holds no handle on its container. What the container knows — the
-/// facts in [`TabGroupConstraints`] — is pushed in, and what the group needs
+/// The group holds no handle on its container. What the container knows – the
+/// facts in [`TabGroupConstraints`] – is pushed in, and what the group needs
 /// done is emitted as a [`TabGroupEvent`]. That keeps a group constructible,
 /// and testable, on its own.
 pub struct TabGroup {
@@ -352,7 +352,7 @@ impl TabGroup {
     ///
     /// One value rather than a setter per fact, because these are read
     /// together and a container that updates one while leaving another stale
-    /// describes a dock that cannot exist — a group beside siblings that still
+    /// describes a dock that cannot exist – a group beside siblings that still
     /// reports itself alone.
     pub(crate) fn set_constraints(
         &mut self,
@@ -379,12 +379,12 @@ impl TabGroup {
     /// zoomed view.
     ///
     /// Zoom is the group's own state rather than the container's, but the
-    /// container drives it too when it installs or clears a zoomed view — and
+    /// container drives it too when it installs or clears a zoomed view – and
     /// it goes through this same method, so a group cannot end up flagged
     /// zoomed while the container shows something else.
     ///
     /// Zooming *in* is refused, leaving the flag alone, when there is no
-    /// displayed panel or that panel is not zoomable — the early return the
+    /// displayed panel or that panel is not zoomable – the early return the
     /// old `TabPanel::on_action_toggle_zoom` made on `zoomable(cx).is_none()`.
     /// Zooming *out* is never refused: a group that became unzoomable while
     /// zoomed still has to be able to give the dock back.
@@ -790,7 +790,7 @@ impl TabGroupContext {
         self.node
     }
 
-    /// Every panel in the group, in tab order — visible or not. A skin filters
+    /// Every panel in the group, in tab order – visible or not. A skin filters
     /// with [`PanelView::visible`] when it draws.
     pub fn panels(&self) -> &[Arc<dyn PanelView>] {
         &self.panels
@@ -1518,7 +1518,7 @@ mod tests {
     }
 
     /// The last visible panel of the only group has nowhere to go, so it is
-    /// not closable either — closing it would empty the region out from under
+    /// not closable either – closing it would empty the region out from under
     /// itself. Placing a sibling beside the group makes the same panel
     /// closable again, which is what pins the reason to `alone` rather than to
     /// something else the sealed default also forbids.
@@ -1762,7 +1762,7 @@ mod tests {
 
     /// The drop listeners must sit on the content frame, not the outer frame:
     /// a drag over the group resolves against the content frame's own bounds,
-    /// which the skin — not base — decides.
+    /// which the skin – not base – decides.
     #[gpui::test]
     fn the_content_frame_is_what_a_drag_is_measured_against(cx: &mut TestAppContext) {
         let (group, calls, cx) = build_skinned_group(&["a", "b"], cx);

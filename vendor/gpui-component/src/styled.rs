@@ -13,7 +13,7 @@ const FOCUS_RING_OPACITY: f32 = 0.5;
 /// Gap between a borderless element's edge and a focus line drawn off it, in rem.
 const FOCUS_LINE_GAP: f32 = 0.125;
 
-/// Ink every layer of a surface's shadow carries — the `rgb(0 0 0 / 0.1)`
+/// Ink every layer of a surface's shadow carries – the `rgb(0 0 0 / 0.1)`
 /// shadcn/ui spends at each elevation.
 const SURFACE_SHADOW_INK: f32 = 0.1;
 
@@ -23,7 +23,7 @@ const SURFACE_SHADOW_INK: f32 = 0.1;
 /// `rgb(0 0 0 / 0.1)` ring spent as a shadow layer. Because the ring is
 /// translucent the shadow shows *through* it, which is what makes the edge read
 /// as part of one grounded surface rather than as an outline with a separate
-/// shadow below it. An opaque border cannot reproduce that — a border composites
+/// shadow below it. An opaque border cannot reproduce that – a border composites
 /// over the element's own background, not over the shadow.
 const POPOVER_RING_INK: f32 = 0.1;
 
@@ -37,7 +37,7 @@ pub(crate) fn popover_ring(cx: &App) -> Hsla {
     cx.theme().foreground.alpha(POPOVER_RING_INK)
 }
 
-/// shadcn/ui's popup surface shadow — a hairline `ring` plus `shadow-md` — at
+/// shadcn/ui's popup surface shadow – a hairline `ring` plus `shadow-md` – at
 /// `strength` of its full ink.
 ///
 /// Callers animating a surface in pass a rising `strength`; a resting surface
@@ -95,12 +95,12 @@ pub(crate) fn toast_shadow(strength: f32) -> Vec<BoxShadow> {
 }
 
 /// shadcn/ui's `shadow-sm`, the elevation it spends on a control raised out of
-/// the container it sits in — the active pill of a segmented tab bar — at full
+/// the container it sits in – the active pill of a segmented tab bar – at full
 /// ink.
 ///
 /// Unlike a popover or a toast this surface is not floating over the page: it
 /// sits *inside* a trough only a few pixels wider than itself, and that trough
-/// clips. Both are reasons to keep the falloff tight — there is no room for a
+/// clips. Both are reasons to keep the falloff tight – there is no room for a
 /// wide one, and a wide one would read as grime against the trough wall rather
 /// than as lift.
 ///
@@ -131,17 +131,17 @@ pub trait ThemeStyled: Styled + Sized {
     /// use: its border tinted with the focus colour, and the ring outside it.
     ///
     /// The ring is dropped when [`crate::Theme::focus_ring`] is off, leaving
-    /// the tinted border — an application whose layout clips its containers can
+    /// the tinted border – an application whose layout clips its containers can
     /// turn it off rather than finding room for the ring in each of them. An
     /// element without a border draws a 1px line on its edge instead, so
     /// borderless controls still show focus.
     ///
     /// Calling this turns the ring on; gate it with `when` for the conditions
-    /// that decide whether the control shows one at all — its focus state,
+    /// that decide whether the control shows one at all – its focus state,
     /// [`FocusableExt::focus_ring`], appearance, and so on.
     ///
     /// The ring sits outside the element's border, so an ancestor that clips
-    /// its content will cut it off — leave it a few pixels of room, or don't
+    /// its content will cut it off – leave it a few pixels of room, or don't
     /// clip.
     fn focus_ring_style(self, window: &Window, cx: &App) -> Self
     where
@@ -149,13 +149,13 @@ pub trait ThemeStyled: Styled + Sized {
 
     /// Give this element the surface, edge, shadow and radius of a popover.
     ///
-    /// This is the one surface every popup shares — Popover, PopupMenu, Select,
-    /// Combobox, DatePicker and the editor's hover popovers — so they cannot
+    /// This is the one surface every popup shares – Popover, PopupMenu, Select,
+    /// Combobox, DatePicker and the editor's hover popovers – so they cannot
     /// drift apart. See [`popover_shadow`] for what the shadow is modelled on.
     fn popover_style(self, cx: &App) -> Self;
 
-    /// Round this element as far as its size allows — a circle if it is square,
-    /// a pill if it is not — unless the theme squares its corners.
+    /// Round this element as far as its size allows – a circle if it is square,
+    /// a pill if it is not – unless the theme squares its corners.
     ///
     /// Use this instead of [`gpui::Styled::rounded_full`] on anything the theme
     /// owns. A hardcoded `rounded_full` survives [`crate::Theme::radius`] being
@@ -170,11 +170,11 @@ impl<T: Styled + Sized> ThemeStyled for T {
     /// Draw the focus ring the framework's own controls use.
     ///
     /// Calling this turns the ring on; gate it with `when` for the conditions
-    /// that decide whether the control shows one at all — its focus state,
+    /// that decide whether the control shows one at all – its focus state,
     /// [`crate::FocusableExt::focus_ring`], appearance, and so on.
     ///
     /// The ring sits outside the element's border, so an ancestor that clips
-    /// its content will cut it off — leave it a few pixels of room, or don't
+    /// its content will cut it off – leave it a few pixels of room, or don't
     /// clip.
     fn focus_ring_style(self, window: &Window, cx: &App) -> Self
     where

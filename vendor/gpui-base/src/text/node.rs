@@ -1402,7 +1402,7 @@ impl Paragraph {
     /// hits an inline image, stores that run in the image child's state, then
     /// starts over; whatever follows the last image is stored in `self.state`.
     /// So walk the children in the same runs and map each selected byte back to
-    /// the child it was rendered from — mapping against a single child's text
+    /// the child it was rendered from – mapping against a single child's text
     /// would attribute the same offsets to children in other runs.
     ///
     /// An image has no selection of its own, so it is emitted when the
@@ -3031,7 +3031,7 @@ impl BlockNode {
                                     cx,
                                 );
 
-                                // Continuation paragraph — stack vertically below
+                                // Continuation paragraph – stack vertically below
                                 // the previous row, indented to align with the text
                                 // column (past bullet/number prefix).
                                 if last_not_list {
@@ -3174,7 +3174,7 @@ impl BlockNode {
     ///
     /// Column widths come from the **measured** shaped text of each cell (the
     /// widest per column across all rows), so columns line up and fit their
-    /// content exactly — char-count heuristics are inaccurate on proportional
+    /// content exactly – char-count heuristics are inaccurate on proportional
     /// fonts. The layout adapts to the frame like CSS auto table layout:
     ///
     /// - Wider than the content: cells `flex_grow` proportionally to fill.
@@ -3185,7 +3185,7 @@ impl BlockNode {
     ///
     /// `white_space: nowrap` on `style.table_cell` composes like in CSS: the
     /// refinement keeps cell text on a single line, and the floors are raised
-    /// to the full content widths so the single-line columns never shrink —
+    /// to the full content widths so the single-line columns never shrink –
     /// the table scrolls as soon as the content is wider than the frame.
     fn render_scroll_table(
         table: &Table,
@@ -3252,7 +3252,7 @@ impl BlockNode {
                         // Measured max-content width is the flex-basis;
                         // `flex_grow` (proportional to it) distributes extra
                         // space so a narrow table still fills the frame, while
-                        // shrinking is clamped at `min_w` — the flex engine
+                        // shrinking is clamped at `min_w` – the flex engine
                         // squeezes columns (their text wraps) down to the
                         // floors before the track starts to scroll.
                         .flex_basis(px(width))
@@ -4699,7 +4699,7 @@ mod tests {
 
         // A standalone image between two selected paragraphs is covered by the
         // selection, so it is copied whole even though it holds no selection of
-        // its own — straight out of the source the parser located it in.
+        // its own – straight out of the source the parser located it in.
         let source = "before\n\n![alt](https://example.com/i.png)\n\nafter";
         let image_markdown = "![alt](https://example.com/i.png)";
         let start = source.find(image_markdown).unwrap();

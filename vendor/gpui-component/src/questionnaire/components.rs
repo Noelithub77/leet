@@ -1135,7 +1135,7 @@ impl RenderOnce for QuestionnaireInput {
             .disabled(item_state.is_disabled() || input_definition.is_disabled())
             .with_size(size)
             // The freeform answer is one of the answers, so its text starts on
-            // the same edge a choice's indicator does — the card padding.
+            // the same edge a choice's indicator does – the card padding.
             .pl(metrics.choice_padding_x)
             .rounded(metrics.choice_radius)
             .when(item_state.is_invalid(), |this| {

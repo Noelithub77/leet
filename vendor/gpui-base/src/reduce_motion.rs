@@ -53,7 +53,7 @@ pub(crate) fn init(cx: &mut App) {
 /// [`App::set_reduce_motion`].
 ///
 /// `gpui_base::init` calls this once. Call it again to re-read the preference
-/// on a platform Base does not follow live — macOS and Windows post no
+/// on a platform Base does not follow live – macOS and Windows post no
 /// notification Base can subscribe to without a window, so a change made
 /// while the application runs reaches it only through this call.
 ///

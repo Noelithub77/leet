@@ -354,7 +354,7 @@ struct PasteTarget {
 /// The three states are type aliases of this one, which is why this name is
 /// public: an alias is only as usable as the type behind it, so hiding this
 /// would leave `InputState` unable to do anything. Prefer naming the aliases
-/// — write `InputState`, not `InputBaseState<InputMode>`.
+/// – write `InputState`, not `InputBaseState<InputMode>`.
 pub struct InputBaseState<M: InputModeKind> {
     /// State only this mode needs. See [`InputModeKind::Extras`].
     pub(crate) extras: M::Extras,
@@ -1015,7 +1015,7 @@ impl<M: InputModeKind> InputBaseState<M> {
     /// for single-line inputs, or cleared (0..0) for multi-line inputs.
     ///
     /// Use this when programmatically replacing the full text but the
-    /// user should still be able to undo the operation — e.g. formatting.
+    /// user should still be able to undo the operation – e.g. formatting.
     pub fn replace_all(
         &mut self,
         text: impl Into<SharedString>,
@@ -6086,7 +6086,7 @@ mod tests {
         });
         cx.run_until_parked();
 
-        // Sanity: paint populated `scroll_size` and `input_bounds` — without
+        // Sanity: paint populated `scroll_size` and `input_bounds` – without
         // these, `safe_y_min` below collapses to 0 and the assertion is vacuous.
         cx.update(|_, cx| {
             input.read_with(cx, |state, _| {
@@ -6101,7 +6101,7 @@ mod tests {
             });
         });
 
-        // Move cursor to end with downward direction — same code path as a
+        // Move cursor to end with downward direction – same code path as a
         // `Down` keystroke at EOB. `scroll_to` runs synchronously inside
         // `move_to`; inspect `deferred_scroll_offset` in the same closure
         // before the next paint consumes and clears it.
@@ -6119,7 +6119,7 @@ mod tests {
                 assert!(
                     deferred.y >= safe_y_min,
                     "deferred_scroll_offset.y = {:?} below safe_y_min = {:?} \
-                     — paint would jitter (Bug C regression)",
+                     – paint would jitter (Bug C regression)",
                     deferred.y,
                     safe_y_min,
                 );
@@ -7284,7 +7284,7 @@ mod tests {
     }
 
     /// `replace_all` on a single-line input replaces the text, puts the
-    /// caret at the end, and — like `set_value` — snaps the view back to the
+    /// caret at the end, and – like `set_value` – snaps the view back to the
     /// start so a long value shows its beginning instead of its tail.
     #[gpui::test]
     fn test_replace_all_single_line(cx: &mut TestAppContext) {
@@ -8971,7 +8971,7 @@ mod tests {
         let view = InputView::<EditorMode>::new(cx);
         let mut cx = VisualTestContext::from_window(view.window_handle.into(), cx);
         // Unicode-safe previous-char lookup: must not panic on multi-byte prefix.
-        // CJK counts as word-like, so no pairing — single quote inserted.
+        // CJK counts as word-like, so no pairing – single quote inserted.
         setup_cursors(&mut cx, &view.input, "中|");
         cx.update(|window, cx| {
             view.input.update(cx, |state, cx| {

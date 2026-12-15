@@ -1,12 +1,12 @@
 //! The appear motion shared by every [`Plot`](super::Plot): how far its data
 //! marks have drawn in since the plot was first painted.
 //!
-//! This is behavior only. A plot decides what appearing looks like — a line
-//! revealed from the left, bars growing from zero — and a styled layer
+//! This is behavior only. A plot decides what appearing looks like – a line
+//! revealed from the left, bars growing from zero – and a styled layer
 //! projects the timing through [`PlotMotion`](crate::PlotMotion).
 //!
 //! The appear lives in the plot's element state, so a plot that stops being
-//! painted — a row a virtual list scrolled away — forgets it and draws in again
+//! painted – a row a virtual list scrolled away – forgets it and draws in again
 //! when it comes back. A [`PlotAppearScope`] around the list remembers which
 //! plots have finished, for as long as the scope itself is painted.
 use std::{cell::RefCell, collections::HashMap, panic::Location, rc::Rc};
@@ -90,8 +90,8 @@ thread_local! {
 }
 
 /// Remembers which plots inside it have finished appearing, so a plot that is
-/// painted again after a gap — a row a virtual list scrolled out of view and
-/// back — shows its data whole instead of drawing in again.
+/// painted again after a gap – a row a virtual list scrolled out of view and
+/// back – shows its data whole instead of drawing in again.
 ///
 /// Wrap the list, or whatever region repaints its plots on and off, in one:
 ///
@@ -104,8 +104,8 @@ thread_local! {
 /// has finished; a new generation still replays it, and one taken away
 /// mid-appear draws in again from the start. The memory is the scope's own
 /// element state: it lasts while the scope is painted every frame and goes with
-/// it, so a view that is closed, or a scope whose id changes — name it after the
-/// content, such as a conversation — draws its plots in afresh. The innermost
+/// it, so a view that is closed, or a scope whose id changes – name it after the
+/// content, such as a conversation – draws its plots in afresh. The innermost
 /// scope wins. Without one, every plot draws in each time it is painted anew.
 ///
 /// The scope takes no part in layout: it hands on its child's layout, so a

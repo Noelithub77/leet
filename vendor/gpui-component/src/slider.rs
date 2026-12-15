@@ -124,7 +124,7 @@ impl Slider {
     /// Reverse the filled (highlighted) side of the track, default: false.
     ///
     /// By default the track is filled from the min end to the thumb. With
-    /// `reverse`, the fill goes from the thumb to the max end instead — useful
+    /// `reverse`, the fill goes from the thumb to the max end instead – useful
     /// when the slider represents a remaining amount (e.g. time left).
     ///
     /// This only changes the visual fill; values, events and interactions are

@@ -64,19 +64,19 @@ pub fn cubic_bezier(x1: f32, y1: f32, x2: f32, y2: f32) -> impl Fn(f32) -> f32 {
 
 // ── Easing presets ──────────────────────────────────────────────────────────
 
-/// Cubic ease-out — fast start, slow end. Good for enter animations.
+/// Cubic ease-out – fast start, slow end. Good for enter animations.
 pub fn ease_out_cubic(t: f32) -> f32 {
     let t = t.clamp(0.0, 1.0);
     1.0 - (1.0 - t).powi(3)
 }
 
-/// Cubic ease-in — slow start, fast end. Good for exit animations.
+/// Cubic ease-in – slow start, fast end. Good for exit animations.
 pub fn ease_in_cubic(t: f32) -> f32 {
     let t = t.clamp(0.0, 1.0);
     t * t * t
 }
 
-/// Cubic ease-in-out — slow start and end. Good for position transitions.
+/// Cubic ease-in-out – slow start and end. Good for position transitions.
 pub fn ease_in_out_cubic(t: f32) -> f32 {
     let t = t.clamp(0.0, 1.0);
     if t < 0.5 {
@@ -330,8 +330,8 @@ mod tests {
     #[test]
     fn cubic_bezier_matches_the_css_definition() {
         // Reference solver written straight off the CSS Easing Functions
-        // definition — solve `x(s) = t` by bisection in f64, then sample
-        // `y(s)` — independent of the production Newton solver.
+        // definition – solve `x(s) = t` by bisection in f64, then sample
+        // `y(s)` – independent of the production Newton solver.
         fn css_reference(x1: f64, y1: f64, x2: f64, y2: f64, t: f64) -> f64 {
             let sample = |p1: f64, p2: f64, s: f64| {
                 3. * p1 * (1. - s) * (1. - s) * s + 3. * p2 * (1. - s) * s * s + s * s * s

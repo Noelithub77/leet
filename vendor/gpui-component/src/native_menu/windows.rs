@@ -37,7 +37,7 @@ const MENU_IMAGE_SIZE: u32 = 16;
 
 /// Show a native popup menu and dispatch the selected item's action.
 ///
-/// The Win32 tracking loop (`TrackPopupMenuEx`) blocks, so — like macOS — it is
+/// The Win32 tracking loop (`TrackPopupMenuEx`) blocks, so – like macOS – it is
 /// run from a foreground task to avoid re-entering GPUI while it is borrowed.
 pub(super) fn show(
     items: Vec<NativeMenuItem>,

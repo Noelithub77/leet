@@ -10,7 +10,7 @@ pub struct CommandItem {
     label: Option<SharedString>,
     keywords: Vec<SharedString>,
     /// Boxed: an [`Icon`] carries a whole `StyleRefinement`, which would make
-    /// every item — and so the palette's item vector — kilobytes wide.
+    /// every item – and so the palette's item vector – kilobytes wide.
     pub(crate) icon: Option<Box<Icon>>,
     pub(crate) action: Option<Box<dyn Action>>,
     pub(crate) checked: bool,

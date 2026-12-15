@@ -436,8 +436,8 @@ mod tests {
     ///
     /// Every close shares one path, which is the point: the accessible
     /// activation used to close by calling `on_open_change` alone, so a
-    /// consumer wiring `on_dismiss` — `crates/shell` forwards it to JS as
-    /// `onDismiss` — saw Escape but not a screen reader pressing the same
+    /// consumer wiring `on_dismiss` – `crates/shell` forwards it to JS as
+    /// `onDismiss` – saw Escape but not a screen reader pressing the same
     /// control. GPUI exposes no way to dispatch an accessibility action in a
     /// test (`Window::handle_a11y_action` is `pub(crate)`), so this covers the
     /// shared path through the route a test can reach.

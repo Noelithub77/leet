@@ -22,7 +22,7 @@ pub(crate) struct HighlighterUpdate<'a> {
 
 /// How the input lays its text out: rows, growth, and the code-editor extras.
 ///
-/// This does not say what *kind* of input this is — that is fixed at the type
+/// This does not say what *kind* of input this is – that is fixed at the type
 /// level by [`crate::input::InputModeKind`], and asking it here is what used to
 /// let the two disagree.
 #[derive(Clone)]

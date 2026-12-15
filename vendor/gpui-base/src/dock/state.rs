@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 /// Used to serialize and deserialize the DockArea.
 ///
 /// This mirrors a persisted, on-disk schema shipped to end users. Its fields
-/// stay `pub` rather than following the seam's builder/reader convention —
+/// stay `pub` rather than following the seam's builder/reader convention –
 /// see "Public Data Types Across the Seam" in `docs/ARCHITECTURE.md`.
 #[derive(Debug, Default, Clone, Serialize, Deserialize, PartialEq)]
 pub struct DockAreaState {
@@ -61,7 +61,7 @@ impl DockState {
 /// Used to serialize and deserialize the DockerItem.
 ///
 /// This mirrors a persisted, on-disk schema shipped to end users. Its fields
-/// stay `pub` rather than following the seam's builder/reader convention —
+/// stay `pub` rather than following the seam's builder/reader convention –
 /// see "Public Data Types Across the Seam" in `docs/ARCHITECTURE.md`.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct PanelState {
@@ -198,7 +198,7 @@ mod tests {
     /// The whole of a real user's file, not just its outline: every dock and
     /// the nesting under each one. Ported from the old
     /// `test_deserialize_item_state`, which checked all three docks and their
-    /// children — a fixture test that only reads the center and one dock
+    /// children – a fixture test that only reads the center and one dock
     /// would keep passing if a dock's shape stopped deserializing at all.
     #[test]
     fn the_shipped_fixture_still_deserializes() {

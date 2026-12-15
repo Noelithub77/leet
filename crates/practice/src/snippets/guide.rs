@@ -7,14 +7,14 @@ pub struct Guide {
 
 pub fn guide(prefix: &str) -> Option<Guide> {
     let (input, output, example) = match prefix {
-        "bfs" => ("Unweighted graph and start vertex", "Shortest edge-count distances", "0—1—2, start 0 → [0, 1, 2]"),
-        "dfs" => ("Graph and start vertex", "Reachable vertices in traversal order", "0—1—2, start 0 → visit all three"),
+        "bfs" => ("Unweighted graph and start vertex", "Shortest edge-count distances", "0─1─2, start 0 → [0, 1, 2]"),
+        "dfs" => ("Graph and start vertex", "Reachable vertices in traversal order", "0─1─2, start 0 → visit all three"),
         "dijkstra" => ("Graph with nonnegative edge weights", "Shortest weighted distances", "0→1 (2), 1→2 (3) → [0, 2, 5]"),
         "bfs01" => ("Graph with weights 0 or 1", "Shortest weighted distances", "0→1 (0), 1→2 (1) → [0, 0, 1]"),
         "topo" => ("Directed acyclic graph", "An order respecting every edge", "0→1→2 → [0, 1, 2]"),
         "floyd" => ("Distance matrix; no negative cycles", "Shortest distance for every vertex pair", "0→1 (2), 1→2 (3) → distance(0,2)=5"),
         "gridbfs" => ("Grid, start cell, and blocked cells", "Four-neighbor shortest distances", "Open 2×2 grid from (0,0) → [[0,1],[1,2]]"),
-        "graph" => ("Vertex count and undirected edges", "Adjacency lists", "Edge 0—1 → [[1], [0]]"),
+        "graph" => ("Vertex count and undirected edges", "Adjacency lists", "Edge 0─1 → [[1], [0]]"),
         "gcd" => ("Two nonnegative integers", "Greatest common divisor and least common multiple", "12, 18 → gcd 6; lcm 36"),
         "modpow" => ("Base, nonnegative exponent, modulus", "Power reduced modulo the modulus", "2⁵ mod 7 → 4"),
         "modinv" => ("Invertible value and modulus", "Multiplicative inverse", "3 mod 7 → 5, since 3×5 mod 7 = 1"),

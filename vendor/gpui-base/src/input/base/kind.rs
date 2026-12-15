@@ -143,7 +143,7 @@ pub trait InputModeKind: sealed::Sealed + Sized + 'static {
     /// The kind decides this, not the layout: [`super::LayoutMode`] carries
     /// how many rows to show and how to grow, which is a different question
     /// from whether the input is a text field or a document. Deriving it from
-    /// the layout let the two disagree — an auto-growing textarea capped at
+    /// the layout let the two disagree – an auto-growing textarea capped at
     /// one row used to report itself as single-line.
     const MULTI_LINE: bool;
 

@@ -105,7 +105,7 @@ pub fn field(ws: &Workspace, field: Field, value: String, cx: &mut Context<Works
             .on_click(cx.listener(move |ws, event: &ClickEvent, window, cx| {
                 if event.click_count() == 2 { begin(ws, field, window, cx); }
             }))
-            .child(div().min_w_0().flex_1().child(if value.is_empty() { "—".to_owned() } else { value }))
+            .child(div().min_w_0().flex_1().child(if value.is_empty() { "–".to_owned() } else { value }))
             .child(Button::new((field.id(), 1usize)).ghost().xsmall().icon(IconName::Pencil)
                 .accessibility_label(format!("Edit {}", field.label())).tooltip("Edit · double-click")
                 .disabled(busy).on_click(cx.listener(move |ws, _, window, cx| {

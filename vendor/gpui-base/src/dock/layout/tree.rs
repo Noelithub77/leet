@@ -33,7 +33,7 @@ fn next_node_id() -> NodeId {
 
 /// One region's layout, as pure data.
 ///
-/// A `DockArea` owns one of these per region — the center plus each dock it
+/// A `DockArea` owns one of these per region – the center plus each dock it
 /// has. Containers are addressed by [`NodeId`] and panels by [`PanelId`];
 /// no entity handle lives in here, so a tree can be built, edited, compared
 /// and serialized with no `App` in sight.

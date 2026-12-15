@@ -122,7 +122,7 @@ impl DockSkin {
 
         // One id per placement: the docks all render under the same stateful
         // ancestor, so a shared literal would collapse the handles into one
-        // GlobalElementId and GPUI would silently share their element state —
+        // GlobalElementId and GPUI would silently share their element state –
         // a press on the left handle then starts the right handle's drag.
         let id = match placement {
             DockPlacement::Left => "resize-handle-left",
@@ -155,7 +155,7 @@ impl DockSkin {
 /// A resize is driven by pointer moves that land anywhere in the window, not
 /// only on the handle, so it cannot be expressed as a listener on the handle
 /// itself. This element paints nothing and exists for its `paint` hook, which
-/// is the only place a window-level mouse listener can be registered — which
+/// is the only place a window-level mouse listener can be registered – which
 /// is why it stays in the skin rather than moving into base: it is a
 /// paint-order concern of this appearance.
 struct DockResizeTracker {
@@ -402,7 +402,7 @@ mod tests {
     }
 
     /// Every dock's handle once shared the literal element id
-    /// `"resize-handle"`, so GPUI silently handed them one element state —
+    /// `"resize-handle"`, so GPUI silently handed them one element state –
     /// including the pending-mouse-down that starts a drag. Pressing the left
     /// handle then let the right dock's drag listener (painted later, so
     /// dispatched first) claim the drag, and one pixel of movement threw the

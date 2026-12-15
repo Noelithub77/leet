@@ -19,7 +19,7 @@ use crate::{
 };
 
 pub(crate) fn init(_cx: &mut App) {
-    // No app-level init needed — TooltipOverlay is per-window via Root.
+    // No app-level init needed – TooltipOverlay is per-window via Root.
 }
 
 // ── Tooltip view (unchanged API) ────────────────────────────────────────────

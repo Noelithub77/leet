@@ -239,7 +239,7 @@ mod tests {
         }
     }
 
-    /// A caller that styles its own surface — a hover card, a dropdown — does
+    /// A caller that styles its own surface – a hover card, a dropdown – does
     /// not have to remember to block the mouse. The host does it, so the panel
     /// a popup covers stops reacting to a pointer that is over the popup.
     struct OcclusionHarness {

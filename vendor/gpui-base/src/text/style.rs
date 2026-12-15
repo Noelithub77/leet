@@ -69,8 +69,8 @@ impl TextViewStyle {
 
     /// Derives rich-text colors from one palette.
     ///
-    /// Rich text needs a handful of roles the palette does not name directly —
-    /// a code background, a link color — so they are mapped here once instead
+    /// Rich text needs a handful of roles the palette does not name directly –
+    /// a code background, a link color – so they are mapped here once instead
     /// of at every call site.
     fn from_colors(colors: &ColorTokens, is_dark: bool) -> Self {
         Self {
@@ -191,7 +191,7 @@ impl TextViewStyle {
     /// Sets the style refinement for each table cell.
     ///
     /// With the scroll table layout, `white_space: nowrap` here keeps cells on
-    /// a single line — columns then never shrink and the table scrolls as soon
+    /// a single line – columns then never shrink and the table scrolls as soon
     /// as the content is wider than the frame.
     pub fn with_table_cell(mut self, style: StyleRefinement) -> Self {
         self.table_cell = style;

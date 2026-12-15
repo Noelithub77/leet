@@ -11,7 +11,7 @@ use super::delegate::{SearchableListDelegate, SearchableListItem};
 
 /// Shared infrastructure for all searchable-list-based components (`SelectState`, `ComboBoxState`).
 ///
-/// This struct is a plain nested value inside a GPUI entity — it has no entity context of its
+/// This struct is a plain nested value inside a GPUI entity – it has no entity context of its
 /// own and cannot call `cx.notify()` or `cx.emit()`. Callers are responsible for those after
 /// calling mutable methods.
 pub struct SearchableListState<D: SearchableListDelegate + 'static>
@@ -171,7 +171,7 @@ where
         });
     }
 
-    // MARK: Mutation (no cx — callers emit events and notify)
+    // MARK: Mutation (no cx – callers emit events and notify)
 
     /// Add an index+item pair to the selection; no-op if already present.
     pub(crate) fn add_by_item(&mut self, index: IndexPath, item: D::Item) {

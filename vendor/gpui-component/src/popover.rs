@@ -27,7 +27,7 @@ const DROPDOWN_ENTER_DURATION: Duration = Duration::from_millis(150);
 
 /// Where a dropdown starts out, relative to where it comes to rest.
 ///
-/// Negative is above, so the surface slides *down* out of the trigger's edge —
+/// Negative is above, so the surface slides *down* out of the trigger's edge –
 /// what shadcn/ui expresses as `data-[side=bottom]:slide-in-from-top-2`. Its
 /// `2` is `0.5rem`, which is 8px at the default root size.
 const DROPDOWN_ENTER_OFFSET: Pixels = px(-8.);
@@ -47,8 +47,8 @@ fn dropdown_positioner(bounds: Bounds<Pixels>) -> gpui_base::Positioner {
 /// last 8px out of the trigger's edge, on an ease-out curve so it decelerates
 /// into place.
 ///
-/// `surface` must be the panel itself — the element carrying
-/// [`ThemeStyled::popover_style`] — and not a wrapper around it. GPUI takes a
+/// `surface` must be the panel itself – the element carrying
+/// [`ThemeStyled::popover_style`] – and not a wrapper around it. GPUI takes a
 /// shadow's shape from the element it is set on, so a wrapper of a different
 /// size would throw the shadow out of register with the panel.
 ///
@@ -56,8 +56,8 @@ fn dropdown_positioner(bounds: Bounds<Pixels>) -> gpui_base::Positioner {
 ///
 /// GPUI has no group compositing: `opacity` multiplies into each primitive's
 /// alpha separately rather than fading a composited subtree. A drop shadow is
-/// painted as a full blurred rect *under* the element — the shader only cuts the
-/// element out of `inset` shadows — so a translucent panel does not hide its own
+/// painted as a full blurred rect *under* the element – the shader only cuts the
+/// element out of `inset` shadows – so a translucent panel does not hide its own
 /// shadow, and mid-fade the shadow shows straight through the panel as a dark
 /// slab. Ramping the ink by the cube of the fade keeps it out of sight until the
 /// panel is opaque enough to cover it, and still lands on the resting shadow
@@ -66,7 +66,7 @@ fn dropdown_positioner(bounds: Bounds<Pixels>) -> gpui_base::Positioner {
 /// # Departures from shadcn
 ///
 /// - shadcn also scales the surface up from 95% (`zoom-in-95`). GPUI has no
-///   element transform — only images and SVGs take a `TransformationMatrix` —
+///   element transform – only images and SVGs take a `TransformationMatrix` –
 ///   so there is nothing to scale a subtree with, and the fade and slide carry
 ///   the motion on their own.
 /// - There is no exit motion. A closing dropdown stops being rendered in the
@@ -76,7 +76,7 @@ fn dropdown_positioner(bounds: Bounds<Pixels>) -> gpui_base::Positioner {
 /// - The slide always comes from above. [`gpui_base::Positioner`] resolves the
 ///   side the surface actually lands on during layout and does not report it
 ///   back, so a dropdown that flips above its trigger for want of room below
-///   slides the opposite way — 8px over 150ms, in the rare case where it
+///   slides the opposite way – 8px over 150ms, in the rare case where it
 ///   happens.
 ///
 /// Reduced motion needs no handling here: GPUI's animation element adopts the

@@ -1953,7 +1953,7 @@ mod tests {
         assert_eq!(image.height, None);
     }
 
-    /// A CommonMark soft break — a bare line ending inside a paragraph —
+    /// A CommonMark soft break – a bare line ending inside a paragraph –
     /// reflows to a space, so prose hard-wrapped in the source fills the
     /// available width instead of keeping the source's line structure.
     ///
@@ -1986,7 +1986,7 @@ mod tests {
     /// The two breaks stay distinguishable in one paragraph: the soft one
     /// reflows into the run, the hard one keeps its own newline node.
     ///
-    /// This is the invariant the soft-break collapse rests on — a hard break
+    /// This is the invariant the soft-break collapse rests on – a hard break
     /// arrives as `Node::Break` and never as a newline inside `Node::Text`.
     #[test]
     fn test_soft_break_reflows_while_hard_break_survives() {
@@ -2005,7 +2005,7 @@ mod tests {
         assert_eq!(texts, ["a b", "\n", "c"]);
     }
 
-    /// A CommonMark hard break — two trailing spaces or a trailing backslash —
+    /// A CommonMark hard break – two trailing spaces or a trailing backslash –
     /// renders as a newline, instead of joining the two lines.
     #[test]
     fn test_hard_break_renders_newline() {

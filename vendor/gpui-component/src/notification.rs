@@ -520,7 +520,7 @@ impl Render for Notification {
                         // group compositing, so a card that is still translucent
                         // does not hide its own shadow and it shows through as a
                         // dark slab. Ramping the ink by the cube of the fade
-                        // keeps it out of sight until the card can cover it —
+                        // keeps it out of sight until the card can cover it –
                         // where this used to drop the shadow outright past a
                         // threshold, which popped.
                         this.top(px(0.) + y_offset)

@@ -133,7 +133,7 @@ pub struct CommandState {
     loading: bool,
     pending_scroll: Option<usize>,
     /// The placeholder last written to the query input, so that `render` only
-    /// writes when it changed — `set_placeholder` notifies, and an
+    /// writes when it changed – `set_placeholder` notifies, and an
     /// unconditional notify from `render` would redraw every frame.
     applied_placeholder: SharedString,
     applied_query: SharedString,
@@ -598,7 +598,7 @@ impl CommandState {
     }
 
     /// Escape clears a non-empty query first, and only then leaves the palette
-    /// — the dialog that hosts it closes on the second press.
+    /// – the dialog that hosts it closes on the second press.
     fn on_action_cancel(&mut self, _: &Cancel, window: &mut Window, cx: &mut Context<Self>) {
         if self.model.searchable && !self.query(cx).is_empty() {
             self.set_query("", window, cx);

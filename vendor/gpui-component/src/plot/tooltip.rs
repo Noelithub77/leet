@@ -304,7 +304,7 @@ impl Tooltip {
         Self {
             // The same row rhythm the structured content lays out with, so a
             // tooltip built from freeform children does not have to rediscover
-            // it — and does not read as one solid block when it forgets.
+            // it – and does not read as one solid block when it forgets.
             base: v_flex().gap_y_1(),
             gap: px(0.),
             cross_line: None,
@@ -334,7 +334,7 @@ impl Tooltip {
         self
     }
 
-    /// Fade the whole overlay — crosshair, dots and box — to `progress` (`0..=1`).
+    /// Fade the whole overlay – crosshair, dots and box – to `progress` (`0..=1`).
     ///
     /// A tooltip returned from [`Plot::tooltip`](super::Plot::tooltip) already
     /// follows the plot's hover, easing in when the cursor lands on a datum and
@@ -391,8 +391,8 @@ impl Tooltip {
         self
     }
 
-    /// Color the value of the row added last — by [`row`](Self::row) or
-    /// [`plain_row`](Self::plain_row) — such as green or red by its sign. The
+    /// Color the value of the row added last – by [`row`](Self::row) or
+    /// [`plain_row`](Self::plain_row) – such as green or red by its sign. The
     /// value reads in the tooltip's text color otherwise.
     ///
     /// Call it right after the row it colors; before any row it does nothing.

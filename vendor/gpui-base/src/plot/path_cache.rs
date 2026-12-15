@@ -4,8 +4,8 @@ use gpui::{App, ElementId, Entity, Path, Pixels, Point, Window};
 
 /// A tessellated path reused across frames while its shape is unchanged.
 ///
-/// A chart repaints on every frame it is on screen — a scrolling list moves
-/// it — and tessellating its strokes (Catmull-Rom curves, dashes) is the bulk
+/// A chart repaints on every frame it is on screen – a scrolling list moves
+/// it – and tessellating its strokes (Catmull-Rom curves, dashes) is the bulk
 /// of that work, while the vertices only depend on the projected points
 /// relative to the chart's origin. A plot keeps one cache per shape and paints
 /// through [`Line::paint_cached`](super::shape::Line::paint_cached) or

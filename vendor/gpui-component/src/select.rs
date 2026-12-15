@@ -75,7 +75,7 @@ where
     Confirm(Option<<D::Item as SearchableListItem>::Value>),
 }
 
-// MARK: SelectOptions (builder only — applied to SearchableListState during render)
+// MARK: SelectOptions (builder only – applied to SearchableListState during render)
 
 struct SelectOptions {
     style: StyleRefinement,
@@ -165,7 +165,7 @@ where
         let state = SearchableListState::new(
             delegate,
             selected_indices,
-            // on_confirm — commit the selection
+            // on_confirm – commit the selection
             move |selected_index, _secondary, window, cx| {
                 cx.defer_in(window, {
                     let weak_confirm = weak_confirm.clone();
@@ -188,7 +188,7 @@ where
                             changes
                         };
 
-                        // on_will_change is called directly — entity-handle access would
+                        // on_will_change is called directly – entity-handle access would
                         // re-enter the ListState lock that defer_in holds for this callback.
                         list_state
                             .delegate_mut()
@@ -209,7 +209,7 @@ where
                             (this.state.selection.clone(), final_value)
                         });
 
-                        // Clear the query through list_state directly — an entity-handle
+                        // Clear the query through list_state directly – an entity-handle
                         // update here would re-enter the ListState lock held above.
                         // The committed index pointed into the filtered view, so resolve
                         // the confirmed value in the restored full list; otherwise the
@@ -246,7 +246,7 @@ where
                     }
                 });
             },
-            // on_cancel — clear the query, restore cursor to committed index, close
+            // on_cancel – clear the query, restore cursor to committed index, close
             move |_final_selected_index, window, cx| {
                 cx.defer_in(window, {
                     let weak_cancel = weak_cancel.clone();

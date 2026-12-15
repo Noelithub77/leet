@@ -2374,8 +2374,8 @@ impl<M: InputModeKind> TextElement<M> {
         }
         styles = gpui::combine_highlights(diagnostic_styles, styles).collect();
 
-        // Some sources reach outside the flushed groups — a diagnostic
-        // straddling the viewport edge, or any range inside a folded region —
+        // Some sources reach outside the flushed groups – a diagnostic
+        // straddling the viewport edge, or any range inside a folded region –
         // which would inject extra bytes into the runs coordinate space and
         // shift every later run boundary (see `layout_lines`). Clip the
         // composed styles back to the groups.
@@ -2913,7 +2913,7 @@ impl<M: InputModeKind> Element for TextElement<M> {
         );
 
         // Empty bottom and ghost lines both describe extra height past the
-        // last content row, so take the max rather than summing — summing
+        // last content row, so take the max rather than summing – summing
         // left a band of empty space the cursor could never reach.
         let mut scroll_size = size(
             if longest_line_width + line_number_width + RIGHT_MARGIN > bounds.size.width {
@@ -4803,7 +4803,7 @@ mod tests {
 
     #[test]
     fn test_cursor_surrounding_padding_default() {
-        // `None`: historical heuristic — `BOTTOM_MARGIN_ROWS` for normal
+        // `None`: historical heuristic – `BOTTOM_MARGIN_ROWS` for normal
         // viewports, falls back to one line on small viewports (less
         // than `BOTTOM_MARGIN_ROWS × 8` rows tall).
         let line_height = px(20.);
@@ -4851,7 +4851,7 @@ mod tests {
     #[test]
     fn test_cursor_surrounding_padding_saturates_against_viewport() {
         // An aggressive override on a small viewport must not produce a
-        // padding larger than half the visible region — otherwise the
+        // padding larger than half the visible region – otherwise the
         // bottom-edge auto-scroll-into-view threshold sinks below the
         // top-edge threshold and the per-frame scroll adjustment loses
         // a stable fixed point.
@@ -4874,7 +4874,7 @@ mod tests {
 
         // Default heuristic still saturates if BOTTOM_MARGIN_ROWS would
         // exceed the half-viewport bound (only possible at extreme
-        // sizes — kept for defensive completeness).
+        // sizes – kept for defensive completeness).
         let visible_lines = BOTTOM_MARGIN_ROWS * 8;
         let half = (visible_lines as f32 * line_height).half();
         let raw = BOTTOM_MARGIN_ROWS * line_height;

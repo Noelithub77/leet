@@ -66,8 +66,8 @@ impl ParsedDocument {
     ///
     /// A standalone image (a paragraph that is only an image) has no selectable
     /// text run, so it never carries a selection of its own. It is therefore
-    /// included when it is *enclosed* by the selection — some block before and
-    /// some block after it are selected — mirroring how an inline image is
+    /// included when it is *enclosed* by the selection – some block before and
+    /// some block after it are selected – mirroring how an inline image is
     /// emitted when the selection runs into it. (Select-all returns the source
     /// verbatim, so a leading or trailing image is still copied there.)
     pub(super) fn selected_text(
@@ -120,7 +120,7 @@ impl ParsedDocument {
             // The selection is one continuous range, so only the block it
             // starts in and the block it ends in can be partly selected.
             // Everything between them is covered whole, and so is any block
-            // that reports nothing — it either scrolled past without painting,
+            // that reports nothing – it either scrolled past without painting,
             // or renders no selectable text run at all (a rule, a break, a
             // custom node, a standalone image).
             let source = if (ix == first || ix == last) && painted[ix] {
@@ -140,9 +140,9 @@ impl ParsedDocument {
     /// The whole source of a block the selection covers.
     ///
     /// Copied straight out of the original text, which the Markdown parser
-    /// locates per block. That keeps whatever the author wrote — `_italic_`
+    /// locates per block. That keeps whatever the author wrote – `_italic_`
     /// stays `_italic_`, a reference link keeps its `[ref]` form, a table keeps
-    /// its column padding — and it needs no rule of its own per block type.
+    /// its column padding – and it needs no rule of its own per block type.
     /// Blocks the parser could not locate fall back to reconstruction.
     fn whole_source(&self, block: &BlockNode) -> String {
         if let Some(span) = block.span()

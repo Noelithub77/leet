@@ -13,7 +13,7 @@ use super::state::DockPlacement;
 
 /// Pure arithmetic for resizing one dock. The caller supplies the area
 /// bounds and the opposite dock's size; base does not reach across entities
-/// to find them — the original `Dock::resize` read sibling dock sizes
+/// to find them – the original `Dock::resize` read sibling dock sizes
 /// straight off the (application-owned) `DockArea` entity, which base has no
 /// way to do.
 #[derive(Clone, Copy, Debug)]
@@ -84,7 +84,7 @@ impl DockSizing {
     /// `PANEL_MIN_SIZE`, and never so large it would squeeze the opposite
     /// dock (if any) below `PANEL_MIN_SIZE` either. The `.max(PANEL_MIN_SIZE)`
     /// on the computed maximum matters when the area itself is narrower than
-    /// both minimums combined — it keeps the clamp range non-empty.
+    /// both minimums combined – it keeps the clamp range non-empty.
     ///
     /// `DockPlacement::Center` constrains nothing, so it hands the size back
     /// unchanged. See [`Self::size_from_pointer`] for why that variant is

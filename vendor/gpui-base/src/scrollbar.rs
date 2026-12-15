@@ -443,8 +443,8 @@ impl VisibilityAnimation {
         let target = if visible { 1.0 } else { 0.0 };
         let full_duration = if visible { enter } else { exit };
         if full_duration.is_zero() {
-            // A motionless policy — reduced motion, an always-visible scrollbar,
-            // or a theme that projects no motion — adopts the target outright,
+            // A motionless policy – reduced motion, an always-visible scrollbar,
+            // or a theme that projects no motion – adopts the target outright,
             // even if a transition was in flight when the policy changed.
             self.opacity.settle(target, now);
             self.position.settle(target, now);

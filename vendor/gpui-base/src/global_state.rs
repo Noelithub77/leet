@@ -131,9 +131,9 @@ impl GlobalState {
     /// the returned token is held.
     ///
     /// A token rather than an identifier, because popup state is routinely
-    /// dropped without ever being closed: state that stops being rendered — a
+    /// dropped without ever being closed: state that stops being rendered – a
     /// popover scrolled out of a virtual list, a panel closed while its menu is
-    /// open — is collected at the end of the frame, with no chance to
+    /// open – is collected at the end of the frame, with no chance to
     /// deregister. A registration that outlived its popup would leave the
     /// application believing a popup is open forever, and everything that
     /// steps aside for open popups (the native context menu of a text input,

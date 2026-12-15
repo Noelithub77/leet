@@ -5,8 +5,8 @@ use gpui::{Action, App, FocusHandle, InteractiveElement as _, IntoElement, Style
 /// it is clicked.
 ///
 /// [`Window::dispatch_action`] routes along the focused element. A surface
-/// that keeps taking focus back — a native web view, an always-on-top window
-/// — leaves every dialog button inert that way: the click lands, the action
+/// that keeps taking focus back – a native web view, an always-on-top window
+/// – leaves every dialog button inert that way: the click lands, the action
 /// is dispatched, and no dialog is on the focus path to handle it. Dispatching
 /// from a node inside the control instead walks the control's own ancestors,
 /// which end at exactly the dialog it belongs to, stacked dialogs included.

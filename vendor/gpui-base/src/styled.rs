@@ -83,8 +83,8 @@ pub trait StyledExt: Styled + Sized {
 
     /// Lays children out in a row, centered on the cross axis.
     ///
-    /// The centering is the desktop default for a row of controls — an icon
-    /// beside its label lines up without either side asking for it — but it is
+    /// The centering is the desktop default for a row of controls – an icon
+    /// beside its label lines up without either side asking for it – but it is
     /// **not** the mirror image of [`Self::v_flex`], which leaves the cross axis
     /// stretching. A column placed in a row therefore does not take the row's
     /// height: it takes its content's height and is centered inside the row.
@@ -274,8 +274,8 @@ mod tests {
         assert_eq!(child.top(), px(30.));
         assert_eq!(cx.debug_bounds("row-stretch").unwrap().size.height, px(0.));
 
-        // And a child taller than the row is centered too, so its top — a
-        // column's header, in a real layout — is pushed off the top edge.
+        // And a child taller than the row is centered too, so its top – a
+        // column's header, in a real layout – is pushed off the top edge.
         let overflowing = cx.debug_bounds("row-overflowing-child").unwrap();
         assert_eq!(overflowing.top(), px(-20.));
 

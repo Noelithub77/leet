@@ -1,9 +1,9 @@
 //! Dockable layout: splits and tab groups that a host can rearrange,
-//! persist, and restore — with no appearance of its own.
+//! persist, and restore – with no appearance of its own.
 //!
 //! # The tree is the source of truth
 //!
-//! Each region — the center, plus an optional left, right, and bottom dock —
+//! Each region – the center, plus an optional left, right, and bottom dock –
 //! is one [`PaneTree`]. A tree is pure data. Containers are addressed by
 //! [`NodeId`], panels by [`PanelId`], and no GPUI entity handle is stored
 //! anywhere in it, which is what lets the layout algebra be exercised without
@@ -21,10 +21,10 @@
 //!   panel for as long as the entity lives, across any number of moves between
 //!   groups and regions.
 //!
-//! Every mutation goes through the tree — [`PaneTree::insert_panel`],
+//! Every mutation goes through the tree – [`PaneTree::insert_panel`],
 //! [`remove_panel`](PaneTree::remove_panel),
 //! [`move_panel`](PaneTree::move_panel), [`split`](PaneTree::split),
-//! [`set_active`](PaneTree::set_active), and the rest — and each normalizes
+//! [`set_active`](PaneTree::set_active), and the rest – and each normalizes
 //! before returning, so the tree is self-consistent the instant an edit
 //! returns. Every edit reports what it did as an [`EditResult`].
 //!
@@ -34,8 +34,8 @@
 //! `NodeId` ([`TabGroup`] for a `Tabs` node), plus the panel handles keyed by
 //! `PanelId`. After any edit that
 //! reports a change it walks the tree, creates entities for ids the cache does
-//! not have, drops entries for ids that are gone — telling those panels
-//! [`Panel::on_removed`] — pushes sizes and active indices into the survivors,
+//! not have, drops entries for ids that are gone – telling those panels
+//! [`Panel::on_removed`] – pushes sizes and active indices into the survivors,
 //! and emits [`DockEvent::LayoutChanged`]. Nothing else turns a tree edit into
 //! live entities.
 //!
@@ -52,16 +52,16 @@
 //! module paints a color, a border, or a size. Two traits carry the
 //! appearance in:
 //!
-//! - [`DockAreaRenderer`] — the area frame, each split's frame and the divider
+//! - [`DockAreaRenderer`] – the area frame, each split's frame and the divider
 //!   between its slots, one dock's chrome, and the stand-in for a panel this
 //!   build cannot construct.
-//! - [`TabGroupRenderer`] — the tab bar, how the displayed panel is placed,
+//! - [`TabGroupRenderer`] – the tab bar, how the displayed panel is placed,
 //!   and the drop indicator.
 //!
 //! A renderer never sees a drag event or a mouse position. Base attaches the
 //! drag sources, drop hit-testing, focus, and keyboard handling to the very
 //! elements the renderer returns, and hands it resolved state through
-//! [`DockContext`] and [`TabGroupContext`] — each of which
+//! [`DockContext`] and [`TabGroupContext`] – each of which
 //! also carries the callbacks (`toggle`, `select_tab`, `close`, `resize_to`)
 //! that the renderer invokes rather than reimplementing.
 //!
@@ -69,12 +69,12 @@
 //! It simply draws nothing but the panels themselves.
 //!
 //! [`Panel`] splits at the same seam: this trait covers behavior, and a
-//! presentation layer — `gpui_component::dock::Panel` — extends it with
+//! presentation layer – `gpui_component::dock::Panel` – extends it with
 //! titles, toolbars, and menus. A panel type implements both.
 //!
 //! Every hook is optional in the same way: a renderer that declines one gets
 //! base's own minimum for it. [`DockAreaRenderer::render_split_handle`] is the
-//! clearest case — return `None` and the divider falls back to a one-pixel
+//! clearest case – return `None` and the divider falls back to a one-pixel
 //! line colored from `Theme::resizable`, so a skin with no opinion about
 //! dividers implements nothing, while one that has an opinion replaces the
 //! paint without touching the hit area, the cursor, or the drag.
@@ -88,7 +88,7 @@
 //! - **Emptiness has to propagate.** When the last panel leaves a tab group,
 //!   the group must remove itself from its parent, which may empty the parent
 //!   in turn. With containers as views this is mutual recursion between two
-//!   types, reaching upward through parent handles — and those handles have to
+//!   types, reaching upward through parent handles – and those handles have to
 //!   be installed after construction, which in GPUI means a deferred pass.
 //!   There is a window in which the tree disagrees with itself.
 //! - **Structure and identity are the same thing.** Rearranging the widget
@@ -112,7 +112,7 @@
 //!
 //! # Where this sits among docking libraries
 //!
-//! Editors tend to build the layout engine into the application — Zed's
+//! Editors tend to build the layout engine into the application – Zed's
 //! `PaneGroup` and VS Code's workbench are not reusable outside their hosts.
 //! Standalone libraries split the engine from the view to varying degrees:
 //! `golden-layout` owns its DOM outright, `FlexLayout` keeps a JSON model
@@ -123,14 +123,14 @@
 //! This module takes the same separation one step further: the engine paints
 //! nothing at all. A renderer returns elements and base attaches the drag
 //! sources, drop hit-testing, focus and keyboard handling to the elements it
-//! got back, so appearance is not a set of overrides on top of a default look —
+//! got back, so appearance is not a set of overrides on top of a default look –
 //! there is no default look. `crates/component/src/dock` and
 //! `crates/base/examples/showcase/components/dock.rs` are two unrelated
 //! appearances over one behavior.
 //!
 //! The naming follows the same neighborhood where it can. A tab group here is
 //! what Zed calls a `Pane` and `dockview` calls a group; a [`Dock`] is Zed's
-//! dock; a [`Panel`] is the dockable content, as in `dockview` — note that
+//! dock; a [`Panel`] is the dockable content, as in `dockview` – note that
 //! VS Code uses "panel" for the bottom *region* instead, and `rc-dock` uses it
 //! for the tab container.
 //!
@@ -163,7 +163,7 @@
 //! ```
 //!
 //! `crates/base/examples/showcase/components/dock.rs` is that program in full,
-//! renderers included — run it with `cargo run -p gpui-base dock`.
+//! renderers included – run it with `cargo run -p gpui-base dock`.
 //! `crates/component/src/dock` is the production skin over the same seam.
 
 mod active;

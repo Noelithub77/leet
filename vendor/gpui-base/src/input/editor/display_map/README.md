@@ -24,23 +24,23 @@ DisplayMap                 Public facade (BufferPos ↔ DisplayPos)
 
 ## Modules
 
-### `DisplayMap` — Public facade
+### `DisplayMap` – Public facade
 
 - `buffer_pos_to_display_pos()` / `display_pos_to_buffer_pos()`
 - `set_fold_candidates()`, `toggle_fold()`, `is_folded_at()`, `clear_folds()`
 - `on_text_changed()`, `on_layout_changed()`, `set_font()`
-- `adjust_folds_for_edit()` — incremental fold/candidate line-delta adjustment
-- `update_fold_candidates_for_edit()` — region-scoped candidate extraction after edits
+- `adjust_folds_for_edit()` – incremental fold/candidate line-delta adjustment
+- `update_fold_candidates_for_edit()` – region-scoped candidate extraction after edits
 
-### `WrapMap` — Soft-wrapping layer
+### `WrapMap` – Soft-wrapping layer
 
 Built on `TextWrapper`. Provides buffer ↔ wrap coordinate mapping with prefix sum cache for O(1) line lookups.
 
-### `FoldMap` — Fold projection layer
+### `FoldMap` – Fold projection layer
 
 Stores the projection as sorted, merged runs of hidden wrap rows (`HiddenRows`), each carrying a running `hidden_before` count of the rows the earlier runs hide. Rebuilding costs O(folds), not O(document rows), and every mapping in either direction is a `partition_point` binary search over the runs. When no folds are active, uses identity mapping (wrap_row == display_row) without any runs.
 
-### `FoldRange` / `folding` — Fold extraction
+### `FoldRange` / `folding` – Fold extraction
 
-- `extract_fold_ranges(tree)` — full tree traversal (initial load only)
-- `extract_fold_ranges_in_range(tree, byte_range)` — region-scoped traversal for edits, skips subtrees outside range
+- `extract_fold_ranges(tree)` – full tree traversal (initial load only)
+- `extract_fold_ranges_in_range(tree, byte_range)` – region-scoped traversal for edits, skips subtrees outside range

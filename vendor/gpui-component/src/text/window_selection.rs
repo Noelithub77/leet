@@ -590,7 +590,7 @@ mod tests {
     /// A `scrollable(true)` TextView virtualizes its blocks, so a block only
     /// learns its selection once it has been painted. Pressing at the top,
     /// scrolling with the wheel and releasing at the bottom leaves every block
-    /// in between unpainted — copying used to drop all of them.
+    /// in between unpainted – copying used to drop all of them.
     struct ScrollableTextViewTest {
         text_view: Entity<TextViewState>,
     }
@@ -1141,7 +1141,7 @@ mod tests {
 
     /// Source mode has the same gap to bridge as plain text: a block the
     /// selection spans but that scrolled past without painting reports no
-    /// selection of its own, and must still be copied — with its markup.
+    /// selection of its own, and must still be copied – with its markup.
     #[gpui::test]
     fn source_selection_spans_blocks_scrolled_past(cx: &mut TestAppContext) {
         use gpui::{ScrollDelta, ScrollWheelEvent};
@@ -1551,7 +1551,7 @@ mod tests {
     /// the same text at the same place without any of its elements running.
     /// Sweeping the participant for the generation it could not stamp cleared
     /// the selection it had just painted, and re-registering it on the next
-    /// frame brought the selection back — it blinked, and the window never
+    /// frame brought the selection back – it blinked, and the window never
     /// stopped redrawing.
     #[gpui::test]
     fn selection_inside_a_cached_view_survives_replayed_frames(cx: &mut TestAppContext) {
@@ -1953,7 +1953,7 @@ mod tests {
             "expected only the second view selected, got: {before:?}"
         );
 
-        // Shift the whole content down by 80px — the equivalent of an outer
+        // Shift the whole content down by 80px – the equivalent of an outer
         // container scrolling. A window-anchored blank endpoint stays at window
         // y=80, which the first view now covers (first moves to ~[90,130]), so
         // the selection drifts to also grab "Hello world". A proxy-anchored
@@ -2231,7 +2231,7 @@ mod tests {
         let dialog_state = open_dialog_with_text(cx, "Dialog text");
 
         // A drag entirely within the dialog's TextView must still select (the
-        // scope filter must not break in-dialog selection — see #2501).
+        // scope filter must not break in-dialog selection – see #2501).
         let b = dialog_state.read_with(cx, |s, _| s.bounds());
         drag(
             cx,

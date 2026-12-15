@@ -305,7 +305,7 @@ impl<T: 'static, E: 'static + Render> Element for ResizeHandle<T, E> {
                         .py(HANDLE_PADDING),
                 })
                 .child(
-                    // A renderer that declines — or is absent — leaves the
+                    // A renderer that declines – or is absent – leaves the
                     // built-in line, so overriding one handle never obliges a
                     // caller to redraw them all. What it paints stays in tree
                     // order, under the container's own mask: a divider is

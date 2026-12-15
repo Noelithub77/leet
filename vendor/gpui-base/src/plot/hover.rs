@@ -101,7 +101,7 @@ impl PlotHover {
     }
 }
 
-/// The spring a hover pointer — the crosshair, highlight band or hover dot —
+/// The spring a hover pointer – the crosshair, highlight band or hover dot –
 /// follows the hovered datum with: the active [`PlotMotion`](crate::PlotMotion)'s
 /// pointer, which snaps unless a styled layer projects one.
 pub fn pointer_spring(cx: &App) -> Spring {

@@ -143,7 +143,7 @@ impl<T> Bar<T> {
     ///
     /// Accepts any type convertible to [`Background`], including solid colors and
     /// fully-specified [`gpui::linear_gradient`] values. The background is used
-    /// verbatim — the gradient angle is not adjusted for bar orientation.
+    /// verbatim – the gradient angle is not adjusted for bar orientation.
     pub fn fill<F, B>(mut self, fill: F) -> Self
     where
         F: Fn(&T, Bounds<f32>, BarAlignment) -> B + 'static,

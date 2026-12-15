@@ -149,8 +149,8 @@ impl DropTarget {
 
 /// What the skin should draw while a drag hovers a group.
 ///
-/// It carries geometry over time — where the placeholder comes from, where it
-/// settles, and which run of the animation this is — but not the tween. Easing
+/// It carries geometry over time – where the placeholder comes from, where it
+/// settles, and which run of the animation this is – but not the tween. Easing
 /// and duration are styling and belong to the skin that draws it.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct DropIndicator {

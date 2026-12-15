@@ -211,7 +211,7 @@ impl RenderOnce for ResizablePanelGroup {
 ///
 /// Implements [`Styled`], so call sites can override the panel's
 /// rendered styles. User overrides are applied **between** the panel's
-/// flex defaults and its size management — the caller can override the
+/// flex defaults and its size management – the caller can override the
 /// internal `flex_grow: 1` (e.g. via `.flex_none()`) and add their own
 /// padding / colors / borders, while the panel's runtime size
 /// constraints (`min_w`/`max_w`/`flex_basis` driven by `ResizableState`)
@@ -228,11 +228,11 @@ impl RenderOnce for ResizablePanelGroup {
 ///     .child(resizable_panel().size(px(280.)).flex_none().child(metadata))
 /// ```
 ///
-/// **Reserved styles**: do not call these from outside — they fight the
+/// **Reserved styles**: do not call these from outside – they fight the
 /// panel's own layout management:
-/// - `.flex_basis(...)` — driven by `ResizableState`, not by the caller.
-/// - `.absolute()` — would remove the panel from the resizable's flex flow.
-/// - `.overflow_hidden()` — may clip the resize handle, which is positioned
+/// - `.flex_basis(...)` – driven by `ResizableState`, not by the caller.
+/// - `.absolute()` – would remove the panel from the resizable's flex flow.
+/// - `.overflow_hidden()` – may clip the resize handle, which is positioned
 ///   absolute at `left: -4px` of each panel after the first.
 #[derive(IntoElement)]
 pub struct ResizablePanel {
@@ -320,7 +320,7 @@ impl RenderOnce for ResizablePanel {
             .flex_grow_1()
             .size_full()
             .relative()
-            // Apply caller style overrides here — between the flex defaults
+            // Apply caller style overrides here – between the flex defaults
             // above and the size management below. This lets callers cancel
             // the unconditional `.flex_grow_1()` (via `.flex_none()`, the load-
             // bearing case for sized panels next to a collapsing sibling) and

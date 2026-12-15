@@ -155,7 +155,7 @@ fn normalize_node(node: &mut PaneNode, changed: &mut bool) {
 
             // Rule 2: a single-child split child is replaced by its child,
             // which inherits the slot size the split occupied. The child is
-            // moved out rather than cloned — it can carry an arbitrarily deep
+            // moved out rather than cloned – it can carry an arbitrarily deep
             // subtree, and this runs on every edit.
             for ix in 0..children.len() {
                 let is_single = matches!(
@@ -377,7 +377,7 @@ mod tests {
 
     /// Rule 3 splices a same-axis child's slots into the parent, scaling them
     /// to the slot they replace. When one inner slot is unconstrained there is
-    /// no total to scale against, so they pass through — and then the known
+    /// no total to scale against, so they pass through – and then the known
     /// ones are absolute values that no longer relate to the space they landed
     /// in. This pins what actually happens, so a future change to
     /// `distribute_slot` has to decide about this case deliberately.
@@ -402,7 +402,7 @@ mod tests {
         );
     }
 
-    /// Dropping a container mid-row hands its space to nobody in the tree —
+    /// Dropping a container mid-row hands its space to nobody in the tree –
     /// the surviving slots keep their absolute sizes and no longer sum to
     /// anything in particular. The renderer's own resizable state is what
     /// redistributes on the next layout pass.

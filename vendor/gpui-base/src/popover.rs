@@ -36,8 +36,8 @@ pub struct PopoverState {
     open: bool,
     on_open_change: Option<OpenChangeHandler>,
     dismiss_subscription: Option<Subscription>,
-    /// Held while open, so that a state collected without being closed — this
-    /// lives in element state — takes its registration with it.
+    /// Held while open, so that a state collected without being closed – this
+    /// lives in element state – takes its registration with it.
     deferred_context: Option<DeferredPopover>,
 }
 
@@ -382,7 +382,7 @@ mod tests {
     use std::{cell::RefCell, rc::Rc};
 
     /// Popover state lives in element state, which is collected as soon as it
-    /// stops being rendered — a trigger scrolled out of a virtual list, a panel
+    /// stops being rendered – a trigger scrolled out of a virtual list, a panel
     /// closed with its menu open. A registration that outlived it would leave
     /// the application believing a popup is open for the rest of the session.
     #[gpui::test]

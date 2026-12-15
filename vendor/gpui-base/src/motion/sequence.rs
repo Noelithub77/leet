@@ -66,8 +66,8 @@ impl<T> SequenceSample<T> {
 /// A chain of value transitions, each starting when the previous one ends.
 ///
 /// A sequence begins at `from` on the frame it is first sampled and runs its
-/// steps in order. A step ends at an absolute instant — its start plus its
-/// delay and duration — and the next step starts at that same instant, so a
+/// steps in order. A step ends at an absolute instant – its start plus its
+/// delay and duration – and the next step starts at that same instant, so a
 /// frame that lands past a boundary samples the next step where it would have
 /// been rather than starting it late. Steps of zero duration complete within
 /// the frame that reaches them.

@@ -500,7 +500,7 @@ impl Workspace {
                             .font_family(theme.mono_font_family.clone())
                             .text_xs()
                             .when_some(color, |el, c| el.text_color(c))
-                            .child(if value.is_empty() { "—".to_string() } else { value }),
+                            .child(if value.is_empty() { "–".to_string() } else { value }),
                     )
             };
             let failed = result.is_some_and(|r| r.verdict == Verdict::Fail);

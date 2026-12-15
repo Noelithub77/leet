@@ -166,8 +166,8 @@ impl Positioner {
     /// Blocks the mouse over the positioned popup.
     ///
     /// Off by default, because a tooltip that swallowed the pointer would
-    /// un-hover the very trigger keeping it open. An interactive surface — a
-    /// popover, a menu, a dropdown — wants it on: what the surface covers is
+    /// un-hover the very trigger keeping it open. An interactive surface – a
+    /// popover, a menu, a dropdown – wants it on: what the surface covers is
     /// the surface's, not the panel underneath.
     pub fn occlude(mut self) -> Self {
         self.occlude = true;

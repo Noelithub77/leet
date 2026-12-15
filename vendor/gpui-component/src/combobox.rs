@@ -65,7 +65,7 @@ impl<'a, D: SearchableListDelegate + 'static> ComboboxTriggerContext<'a, D> {
 
 // MARK: ComboboxChange
 
-/// Back-compat alias — new code should use [`SearchableListChange`] directly.
+/// Back-compat alias – new code should use [`SearchableListChange`] directly.
 pub type ComboboxChange = SearchableListChange;
 
 // MARK: ComboboxOptions
@@ -184,7 +184,7 @@ where
                         let before_indices: Vec<IndexPath> =
                             selection.iter().map(|(ix, _)| *ix).collect();
 
-                        // on_will_change is called directly — entity-handle access would
+                        // on_will_change is called directly – entity-handle access would
                         // re-enter the ListState lock that defer_in holds for this callback.
                         list_state
                             .delegate_mut()
@@ -213,7 +213,7 @@ where
                             this.state.selection.clone()
                         });
 
-                        // Sync snapshot and fire on_confirm directly — same re-entrancy guard.
+                        // Sync snapshot and fire on_confirm directly – same re-entrancy guard.
                         if let Ok(new_selection) = new_selection {
                             list_state
                                 .delegate_mut()
@@ -229,7 +229,7 @@ where
                     }
                 });
             },
-            // on_cancel — close and emit Confirm with current values
+            // on_cancel – close and emit Confirm with current values
             move |_final_selected_index, window, cx| {
                 cx.defer_in(window, {
                     let weak_cancel = weak_cancel.clone();
@@ -1558,7 +1558,7 @@ mod tests {
             _selection: &mut Vec<(IndexPath, &'static str)>,
             _changes: &[SearchableListChange],
         ) {
-            // Leave selection unchanged — acts as a veto.
+            // Leave selection unchanged – acts as a veto.
         }
     }
 

@@ -125,7 +125,7 @@ impl InputEditorStyle {
     /// Fills in every colour that was left unset, from the active palette.
     ///
     /// `Hsla::default()` is fully transparent, and every colour on `Default` is
-    /// that — so an input nothing projected onto painted its glyphs, its caret
+    /// that – so an input nothing projected onto painted its glyphs, its caret
     /// and its selection in nothing at all. Transparent is not a colour anyone
     /// means for ink, which is what makes it usable as "unset" here.
     ///

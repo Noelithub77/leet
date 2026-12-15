@@ -6,7 +6,7 @@ use rust_i18n::t;
 
 use super::{EditMenuItem, TouchSelectionOverlay};
 
-/// Draws the handles and the edit menu of the window text selection — the one
+/// Draws the handles and the edit menu of the window text selection – the one
 /// a [`crate::text::TextView`] takes part in. [`crate::Root`] mounts one per
 /// window, after the content, so the surfaces float above whatever was
 /// selected.

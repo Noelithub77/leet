@@ -6,7 +6,7 @@ use super::{InputBaseState, TextareaMode};
 ///
 /// This is the shared editing engine in its multi-line kind. Code-editor
 /// facilities such as languages, diagnostics, folding, and LSP do not exist on
-/// this type — those methods live on [`super::EditorState`].
+/// this type – those methods live on [`super::EditorState`].
 pub type TextareaState = InputBaseState<TextareaMode>;
 
 /// An unstyled ordinary multi-line text input.

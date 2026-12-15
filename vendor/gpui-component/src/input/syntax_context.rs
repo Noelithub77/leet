@@ -212,7 +212,7 @@ mod tests {
         use gpui_base::input::{Rope, SyntaxContext};
 
         let provider = json_provider();
-        // {"key": "value"} — offset inside "value".
+        // {"key": "value"} – offset inside "value".
         let text = Rope::from_str(r#"{"key": "value"}"#);
         assert_eq!(
             provider.context_at(&text, 10),

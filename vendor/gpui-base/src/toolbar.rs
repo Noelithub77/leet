@@ -20,8 +20,8 @@ const MAX_FOCUS_ATTEMPTS: usize = 100;
 /// exposes `Toolbar` semantics to assistive technology (`Role::Toolbar` with
 /// an orientation) and moves focus between its focusable descendants with the
 /// arrow keys, so applications do not have to reimplement the roving-focus
-/// contract per toolbar. It works with any focusable children — buttons,
-/// menu triggers, inputs — because traversal walks the rendered tab stops
+/// contract per toolbar. It works with any focusable children – buttons,
+/// menu triggers, inputs – because traversal walks the rendered tab stops
 /// and constrains them to this subtree, mirroring how `Root` constrains
 /// focus-trap cycling.
 ///
@@ -194,7 +194,7 @@ impl RenderOnce for Toolbar {
 /// The group carries no behavior or styling of its own: the surrounding
 /// toolbar's roving arrow-key focus traverses its items exactly like the
 /// toolbar's direct children, because containment follows the element tree.
-/// Its value is structure — assistive technology announces the group and its
+/// Its value is structure – assistive technology announces the group and its
 /// accessible name, so a run of related controls reads as one unit ("Undo",
 /// "Redo" inside a "History" group).
 ///

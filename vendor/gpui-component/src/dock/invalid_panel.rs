@@ -6,7 +6,7 @@ use gpui_base::dock::{PanelEvent, PanelState};
 
 use crate::{ActiveTheme as _, dock::Panel};
 
-/// Stands in for a panel this build cannot construct — one whose
+/// Stands in for a panel this build cannot construct – one whose
 /// `panel_name` no [`PanelRegistry`](gpui_base::dock::PanelRegistry) builder
 /// answers to.
 ///

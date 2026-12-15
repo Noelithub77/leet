@@ -261,7 +261,7 @@ pub struct MotionValue<T> {
 ///
 /// State is keyed by `id`. The first value is adopted immediately; later target
 /// changes transition from the value sampled at that instant. Components opt
-/// into this function explicitly—base components do not install default motion.
+/// into this function explicitly. Base components do not install default motion.
 ///
 /// Call this while rendering an element, where GPUI keyed element state is
 /// available. A channel id must identify one value type within that element.
@@ -469,7 +469,7 @@ impl Spring {
         }
     }
 
-    /// Sets the damping ratio, which is `1.0` — no overshoot — by default.
+    /// Sets the damping ratio, which is `1.0` – no overshoot – by default.
     ///
     /// Below `1.0` the spring passes its target and comes back; above `1.0` it
     /// approaches slowly. Overshoot suits a value with room to pass its target
@@ -501,15 +501,15 @@ impl Spring {
 
     /// Sets whether the spring travels to its target or adopts it on the spot.
     ///
-    /// A value the pointer is already moving — a panel being dragged by its
-    /// resize handle — must not lag behind the pointer, so the spring stops
+    /// A value the pointer is already moving – a panel being dragged by its
+    /// resize handle – must not lag behind the pointer, so the spring stops
     /// travelling for as long as the drag lasts. Retained state stays pinned to
     /// the target meanwhile, so travel resumes from the value the drag released
     /// rather than from wherever the spring was when it began.
     ///
     /// This says at the call that the motion is suspended, and it says it
     /// without disturbing the response, damping or tolerance the spring is
-    /// configured with — which a policy swapped out for the length of the drag
+    /// configured with – which a policy swapped out for the length of the drag
     /// would have to restate or discard.
     pub const fn with_travel(mut self, travel: bool) -> Self {
         self.travel = travel;
@@ -604,13 +604,13 @@ where
 
     // The overwhelmingly common case: a spring nothing is currently moving. It
     // has no state to advance and no frame to ask for, so it never builds a
-    // config or steps one — a settled spring costs a read and two comparisons.
+    // config or steps one – a settled spring costs a read and two comparisons.
     // Every branch below would return this same value and write nothing.
     //
     // Resting writes nothing, so `updated_at` goes stale for as long as the rest
     // lasts. The next retarget then steps a zero displacement at zero velocity
     // over that whole gap, which any elapsed time leaves where it is, so the
-    // stale clock cannot move the value — it only has to not produce a NaN, and
+    // stale clock cannot move the value – it only has to not produce a NaN, and
     // every term the propagator scales is finite.
     if at_rest_on_target {
         return target.resolve(target_position);

@@ -239,7 +239,7 @@ pub struct TableState<D: TableDelegate> {
     /// default is `true`.
     ///
     /// Set to `false` to hide the narrow leftmost header column while keeping cell
-    /// selection — useful when you want to put your own content (e.g. a row index
+    /// selection – useful when you want to put your own content (e.g. a row index
     /// column) on the left. When hidden, clicking the already-selected cell again
     /// escalates the selection to the whole row so users can still pick rows; row
     /// escalation requires `row_selectable` to be enabled.
@@ -390,7 +390,7 @@ where
 
     /// Set whether the row header column is shown, default is `true`.
     ///
-    /// Only effective when `cell_selectable` is `true` — otherwise the row header
+    /// Only effective when `cell_selectable` is `true` – otherwise the row header
     /// column is never rendered. Hide it when you want to use the leftmost column
     /// for your own content (e.g. a row index column).
     ///
@@ -423,7 +423,7 @@ where
         //
         // The header and the rows share `horizontal_scroll_handle`, but only
         // the rows are a `VirtualList`, and a deferred `scroll_to_item` is
-        // applied during that list's prepaint — which runs *after* the header
+        // applied during that list's prepaint – which runs *after* the header
         // has already been rendered and prepainted with the old offset. The
         // header would therefore stay one frame behind the rows.
         match self.horizontal_offset_for_col(col_ix) {
@@ -530,7 +530,7 @@ where
 
     /// Set or clear the right-clicked row state.
     ///
-    /// Pass `None` to clear — useful when opening a header context menu
+    /// Pass `None` to clear – useful when opening a header context menu
     /// to prevent the row context menu from appearing simultaneously.
     pub fn set_right_clicked_row(&mut self, row: Option<usize>, cx: &mut Context<Self>) {
         self.right_clicked_row = row;
@@ -852,7 +852,7 @@ where
         let is_double_click = e.click_count() == 2;
 
         // When the row header column is hidden, a single click on the
-        // already-selected cell escalates the selection to the entire row —
+        // already-selected cell escalates the selection to the entire row –
         // giving users a way to pick rows without the dedicated header column.
         // Double-clicks are passed through to `DoubleClickedCell` and never
         // trigger the escalation.
@@ -1418,7 +1418,7 @@ where
     }
 
     /// The other half of that band, for the boundary on the *left* of column
-    /// `ix` — the one owned by column `ix - 1`.
+    /// `ix` – the one owned by column `ix - 1`.
     ///
     /// It is positioned absolutely so that reaching back over the boundary
     /// costs the header row no width, and it paints after this column's own

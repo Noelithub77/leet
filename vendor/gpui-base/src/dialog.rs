@@ -787,7 +787,7 @@ mod tests {
 
     /// The backdrop is the dimming surface every caller hands over as an
     /// `absolute()` element, so it has to have the host's box to resolve
-    /// against — a collapsed wrapper leaves it zero-sized and invisible.
+    /// against – a collapsed wrapper leaves it zero-sized and invisible.
     #[gpui::test]
     fn the_backdrop_fills_the_host(cx: &mut gpui::TestAppContext) {
         use gpui::{Bounds, canvas};

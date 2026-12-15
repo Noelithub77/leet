@@ -2,11 +2,11 @@
 //!
 //! Unlike [`crate::menu::PopupMenu`], which is drawn by GPUI and therefore
 //! clipped to the window bounds, [`NativeMenu`] is rendered by the OS. It can
-//! extend beyond the window — useful for small windows where a GPUI-drawn popup
+//! extend beyond the window – useful for small windows where a GPUI-drawn popup
 //! menu would otherwise be cut off.
 //!
 //! Items carry a GPUI [`Action`], dispatched via [`Window::dispatch_action`]
-//! when selected — the same mechanism the application menu bar and key bindings
+//! when selected – the same mechanism the application menu bar and key bindings
 //! use. A [`NativeMenu`] can therefore be built directly from GPUI
 //! [`gpui::MenuItem`]s (see [`NativeMenu::from_menu_items`] /
 //! [`From<gpui::Menu>`]).

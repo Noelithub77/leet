@@ -912,7 +912,7 @@ impl TextSelectionHandle {
     }
 
     /// Paints the touch handles at the ends of this participant's selection,
-    /// in `color`, where the participant is in the paint order — so whatever
+    /// in `color`, where the participant is in the paint order – so whatever
     /// is drawn over the text is drawn over its handles too. Call at the end
     /// of the participant's paint, after [`Self::register`] for the frame.
     ///
@@ -1062,8 +1062,8 @@ struct TouchSelection {
     ui_bounds: Vec<Bounds<Pixels>>,
     previous_ui_bounds: Vec<Bounds<Pixels>>,
     /// The ends as last laid out: `(start, end, start_visible, end_visible)`.
-    /// A frame in which no participant paints a selection — the cursor sits
-    /// between two characters mid-drag — would otherwise lose the handle the
+    /// A frame in which no participant paints a selection – the cursor sits
+    /// between two characters mid-drag – would otherwise lose the handle the
     /// finger holds, and with it the rest of the drag.
     last_edges: std::cell::Cell<Option<(Bounds<Pixels>, Bounds<Pixels>, bool, bool)>>,
 }
@@ -1302,8 +1302,8 @@ impl WindowSelectionState {
         {
             self.refresh_held_cursor = true;
         }
-        // The handles sit on the painted ends; when those moved — a scroll, a
-        // reflow, a select-all — whoever draws the handles needs to know.
+        // The handles sit on the painted ends; when those moved – a scroll, a
+        // reflow, a select-all – whoever draws the handles needs to know.
         let edges_moved = self.touch.active
             && self
                 .participants
@@ -1631,8 +1631,8 @@ impl WindowSelectionState {
 
     /// Selects all of the participant the touch selection started in.
     ///
-    /// This stays a point selection — anchored on the participant's first
-    /// line of text, ending on its last — rather than switching the
+    /// This stays a point selection – anchored on the participant's first
+    /// line of text, ending on its last – rather than switching the
     /// participant to a local select-all: one selection, painted, reported
     /// and copied the one way, with handles that drag on from its ends.
     fn select_all_touched(&mut self, cx: &mut App) {
@@ -2127,7 +2127,7 @@ impl WindowSelectionState {
         let visible_bounds = registration.hitbox.content_mask.bounds;
         // Keeps the synthesized wheel event hit-testing inside the mask.
         const HIT_TEST_INSET: Pixels = px(1.);
-        // A collapsed mask leaves an empty clamp range below — stop.
+        // A collapsed mask leaves an empty clamp range below – stop.
         if visible_bounds.size.width < HIT_TEST_INSET * 2.
             || visible_bounds.size.height < HIT_TEST_INSET * 2.
         {

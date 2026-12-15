@@ -128,7 +128,7 @@ impl ResizableState {
     }
 
     /// Adopt slot sizes decided by an owner that keeps its own record of the
-    /// layout — the dock's pane tree does.
+    /// layout – the dock's pane tree does.
     ///
     /// Unlike [`Self::insert_panel`], nothing is redistributed: the caller has
     /// already decided how the space divides, and re-normalizing here would
@@ -142,7 +142,7 @@ impl ResizableState {
             // panel's `None` into a concrete value as a side effect of
             // redistributing, so after inserting one slot the caller's "these
             // two are equally unconstrained" has quietly become "that one is
-            // pinned, this one is the only flexible slot" — and the flexible
+            // pinned, this one is the only flexible slot" – and the flexible
             // one then swallows whatever the pinned ones leave over.
             if let Some(panel) = self.panels.get_mut(ix) {
                 if panel.size != *size {

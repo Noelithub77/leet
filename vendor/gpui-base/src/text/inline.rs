@@ -584,7 +584,7 @@ impl Inline {
         // (`selection_start`..`selection_end`), NOT from what is currently
         // visible. Every glyph of a *painted* element is laid out (its
         // `position_for_index` is valid) even when it is scrolled out of, or
-        // clipped by, an ancestor's viewport — the content mask only clips the
+        // clipped by, an ancestor's viewport – the content mask only clips the
         // painted pixels. Because the copied text is derived from
         // `InlineState.selection`, gating the selection on `content_mask` here
         // used to drop scrolled-out-but-selected glyphs, so a selection taller
@@ -674,7 +674,7 @@ impl Inline {
     /// Walks the wrapped line layouts rather than every character:
     /// [`TextLayout::position_for_index`] scans a line's rows and glyphs on
     /// each call, so a per-character walk cost O(chars × glyphs) for every
-    /// selectable inline on every frame — the largest single cost of painting
+    /// selectable inline on every frame – the largest single cost of painting
     /// a long chat message while it scrolls.
     ///
     /// A row followed by another row (a wrap or a newline) is extended by half
@@ -2335,7 +2335,7 @@ mod retained_layout_tests {
 
     /// Without the hand-over rule the second copy's prepaint replaced the
     /// first copy's entry, and the first copy painted with the second's
-    /// layout — at the second's bounds.
+    /// layout – at the second's bounds.
     #[gpui::test]
     fn the_same_paragraph_rendered_twice_in_a_frame_keeps_one_layout_and_paints_both(
         cx: &mut TestAppContext,

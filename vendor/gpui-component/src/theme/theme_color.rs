@@ -363,7 +363,7 @@ macro_rules! define_theme_tokens {
             ///
             /// A field edited on `colors` wins: when its token no longer names
             /// that color, the token becomes that solid color, dropping any
-            /// gradient it carried — the caller asked for the solid color. A
+            /// gradient it carried – the caller asked for the solid color. A
             /// field edited only on the tokens writes its solid color back to
             /// `colors`. A field the edit set on both sides to one color, as
             /// applying a theme config does, keeps its token, so a gradient

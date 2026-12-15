@@ -278,7 +278,7 @@ impl MessageScroller {
     ///
     /// A partially visible row melts into the surface behind the scroller
     /// instead of clipping mid-line. The fade shows only while the reader is
-    /// away from the live edge — at the bottom nothing is clipped. Pass the
+    /// away from the live edge – at the bottom nothing is clipped. Pass the
     /// color of that surface; the fade is off by default and sits under the
     /// jump button.
     pub fn with_bottom_fade(mut self, color: impl Into<Hsla>) -> Self {

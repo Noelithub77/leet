@@ -89,7 +89,7 @@ impl ListItem {
     /// Set the accessibility label of the list item.
     ///
     /// Without this, list rows are exposed to assistive technology without a
-    /// name — the visible children do not become the item's accessible name.
+    /// name – the visible children do not become the item's accessible name.
     pub fn accessibility_label(mut self, label: impl Into<SharedString>) -> Self {
         self.accessibility_label = Some(label.into());
         self
