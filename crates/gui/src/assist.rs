@@ -1024,7 +1024,7 @@ impl Assist {
         });
         let body = run.answer.as_ref().filter(|_| !run.collapsed).map(|answer| self.body(run, answer, window, cx));
         let solve = run.solve.as_ref().filter(|_| !run.collapsed || run.phase == Phase::Confirm).map(|solve| self.solve_body(run, solve, cx));
-        v_flex().id(("assist-card", id)).group(group).w_full().min_w_0().gap_2()
+        v_flex().id(("assist-card", id)).group(group).flex_none().w_full().min_w_0().gap_2()
             .child(request)
             .child(meta)
             .when(active && !thinking.is_empty(), |el| el.child(div().text_size(META).italic().text_color(theme.muted_foreground).truncate().child(thinking)))

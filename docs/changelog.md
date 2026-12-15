@@ -35,6 +35,7 @@
 <details>
 <summary>Fix</summary>
 
+- Keep long chat replies and walkthroughs between the header and message box as you scroll.
 - Reduce repeated work when displaying cached math.
 - Make statement variables and indices easier to read without shrinking long descriptions.
 - Align inline formulas with surrounding text and preserve italic glyph edges.

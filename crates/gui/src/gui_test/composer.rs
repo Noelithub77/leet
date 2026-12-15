@@ -333,7 +333,23 @@ pub(crate) fn native(cx: &mut HeadlessAppContext, output: &Path, pixels: bool) -
         cx.update_window(handle, |_, window, cx| -> Result<()> {
             let assist = fixture.read(cx).assist.clone();
             let thread = db.visible_chat_threads(Some("composer-fixture"), "Maps")?.remove(0);
-            let message = db.chat_messages(thread.id)?.remove(0);
+            let mut message = db.chat_messages(thread.id)?.remove(0);
+            // A wide walkthrough must scroll locally without widening later replies.
+            message.turn.answer = Some(practice::assist::Answer::Explain(practice::assist::Explanation {
+                intuition: "Scan from both ends.".into(), pattern: "Two pointers".into(),
+                approaches: vec![], code: "return result".into(),
+                pitfalls: vec!["Skip duplicate values after recording a match so each triplet appears only once.".into()],
+                walkthrough: practice::viz::Scene {
+                    title: "Sorted input".into(), input: String::new(),
+                    frames: vec![practice::viz::Frame {
+                        caption: "Compare the endpoints.".into(), line: None,
+                        structures: vec![practice::viz::Structure::Array {
+                            label: "nums".into(), pointers: vec![], spans: vec![],
+                            items: (0..20).map(|i| practice::viz::Cell { value: i.to_string(), ..Default::default() }).collect(),
+                        }],
+                    }],
+                },
+            }));
             assist.update(cx, |assist, cx| {
                 assist.restore_message(message);
                 assist.selected_thread = Some(thread.id);
@@ -385,6 +401,14 @@ pub(crate) fn native(cx: &mut HeadlessAppContext, output: &Path, pixels: bool) -
             window.render_frame(cx);
             ensure!(assist.read(cx).prompt_cursor == Some(ids[0]), "Prompt marker did not jump");
             let list = window.find("assist-cards").bounds();
+            let header = window.find("chat-header").bounds();
+            let composer = window.find("chat-composer").bounds();
+            ensure!(list.top() >= header.bottom() && list.bottom() <= composer.top(), "Conversation overlaps the header or composer: {list:?}");
+            ensure!(list.right() <= window.viewport_size().width, "Walkthrough widened the conversation");
+            let seek = window.find(SharedString::from(format!("scene-{}-seek", ids[0]))).bounds();
+            ensure!(seek.left() >= list.left() && seek.right() <= list.right(), "Playback track escapes the conversation");
+            let reply = window.find(("chat-answer", ids[1])).bounds();
+            ensure!(reply.left() >= list.left() && reply.right() <= list.right(), "Reply after a walkthrough escapes the conversation");
             let request = window.find(("chat-request", ids[0])).bounds();
             ensure!(request.top() >= list.top() && request.top() < list.top() + px(40.), "Jump did not bring the prompt to the top of the conversation");
             assist.read(cx).composer.focus_handle(cx).focus(window, cx);

@@ -141,7 +141,7 @@ impl Render for Assist {
         let empty = cards.is_empty();
         let review = self.runs.iter().filter(|run| Some(&run.slug) == slug.as_ref() && (run.action == Action::Review || matches!(run.answer, Some(super::Answer::Review(_))))).max_by_key(|run| run.message_id)
             .map(|run| self.card(run, window, cx));
-        v_flex().key_context("AgentChat").relative().size_full().min_h_0().text_xs()
+        v_flex().key_context("AgentChat").relative().size_full().min_w_0().min_h_0().text_xs()
             .on_action(cx.listener(|this, _: &PreviousPrompt, _, cx| {
                 if this.ai_tab == 2 && !this.show_threads { this.move_prompt(false, cx); } else { cx.propagate(); }
             }))
@@ -160,9 +160,12 @@ impl Render for Assist {
                     .disabled(!has_problem || !has_attempt || busy)
                     .on_click(cx.listener(|this, _, window, cx| this.run_action(Action::Review, window, cx)))))
                 .children(review)))
-            .when(self.ai_tab == 2, |el| el.child(h_flex().w_full().flex_1().min_h_0().items_stretch()
+            // Size the viewport from the space left by the header and composer.
+            // Wide walkthroughs and long answers must only affect the scroll extent.
+            .when(self.ai_tab == 2, |el| el.child(div().relative().flex_1().min_h_0().min_w_0().overflow_hidden()
+                .child(h_flex().absolute().inset_0().items_stretch()
                 .when(!empty, |area| area.child(self.prompt_rail(cx)))
-                .child(v_flex().id("assist-cards").test_support().w_full().flex_1().min_w_0().min_h_0().overflow_y_scroll().track_scroll(&self.scroll).px_3().pt_3().pb_4().gap_5()
+                .child(v_flex().id("assist-cards").test_support().h_full().flex_1().min_w_0().min_h_0().overflow_y_scroll().track_scroll(&self.scroll).px_3().pt_3().pb_4().gap_5()
                 .when(empty, |area| area.justify_center()
                 .child(div().id("ai-action-grid").test_support().flex_none().w_full().max_w(px(300.)).mx_auto().grid().grid_cols(3).gap_1p5()
                 .children([Action::Hints, Action::Stuck, Action::Explain, Action::Visualize, Action::Pattern, Action::Solve].into_iter().map(|action| {
@@ -176,7 +179,7 @@ impl Render for Assist {
                         .tooltip(move |window, cx| gpui_kit::component::tooltip::Tooltip::new(action.instructions()).build(window, cx))
                         .on_click(cx.listener(move |this, _, window, cx| { if !disabled { this.prefill_action(action, window, cx); } }))
                 }))))
-                .children(cards))))
+                .children(cards)))))
             .child(self.render_composer(has_problem, web, busy, cx))
             .children(self.thread_popover(cx))
     }

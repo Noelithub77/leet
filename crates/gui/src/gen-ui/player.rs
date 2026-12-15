@@ -107,6 +107,7 @@ pub fn controls(id: &str, playback: &Playback, markers: &[Marker], on: impl Fn(C
     };
     let speed = SPEEDS[playback.speed.min(SPEEDS.len() - 1)];
     h_flex().w_full().gap_1().items_center()
+        .when(id != "debugger", |row| row.flex_wrap())
         .child(button("first", IconName::SkipBack, "First step", || Control::Seek(0)))
         .child(button("prev", IconName::ChevronLeft, "Previous step", || Control::Step(-1)))
         .child(button("play", if playback.playing { IconName::Pause } else { IconName::Play }, if playback.playing { "Pause" } else { "Play" }, || Control::Toggle))
